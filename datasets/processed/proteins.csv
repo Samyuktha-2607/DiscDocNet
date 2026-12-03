@@ -1,0 +1,15 @@
+gene_symbol,protein_name,uniprot_id,pdb_id,functional_category,organism,evidence_source,data_origin
+ADAMTS5,A disintegrin and metalloproteinase with thrombospondin motifs 5,Q9UNA0,6YJM,ECM Degradation,Homo sapiens,Reference Literature / UniProt,reference
+MMP7,Matrilysin (Matrix metalloproteinase-7),P09237,7WXX,ECM Degradation,Homo sapiens,Reference Literature / UniProt,reference
+MMP13,Collagenase 3 (Matrix metalloproteinase-13),P45452,2OW9,ECM Degradation,Homo sapiens,Reference Literature / UniProt,reference
+TNF,Tumor necrosis factor (TNF-alpha),P01375,2AZ5,Inflammatory Cytokine,Homo sapiens,Reference Literature / UniProt,reference
+IL6,Interleukin-6,P05231,1ALU,Inflammatory Cytokine,Homo sapiens,Reference Literature / UniProt,reference
+IL1B,Interleukin-1 beta,P01584,8C3U,Inflammatory Cytokine,Homo sapiens,Reference Literature / UniProt,reference
+IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta (IKKβ),O14920,4KIK,NF-kappa B Signaling,Homo sapiens,Reference Literature / UniProt,reference
+NLRP3,"NACHT, LRR and PYD domains-containing protein 3",Q96P20,9HG4,Inflammasome & Pyroptosis,Homo sapiens,Reference Literature / UniProt,reference
+HIF1A,Hypoxia-inducible factor 1-alpha,Q16665,4H6J,Hypoxia & Metabolism,Homo sapiens,Reference Literature / UniProt,reference
+SIRT1,NAD-dependent protein deacetylase sirtuin-1,Q96EB6,4I5I,Stress Response & Senescence,Homo sapiens,Reference Literature / UniProt,reference
+SOX9,Transcription factor SOX-9,P48436,4EUW,ECM Synthesis & Chondrogenesis,Homo sapiens,Reference Literature / UniProt,reference
+STAT3,Signal transducer and activator of transcription 3,P40763,6NJS,JAK-STAT Signaling,Homo sapiens,Reference Literature / UniProt,reference
+COL2A1,Collagen alpha-1(II) chain,P02458,5NIR,Structural ECM,Homo sapiens,Reference Literature / UniProt,reference
+ACAN,Aggrecan core protein,P16112,9DFF,Structural ECM,Homo sapiens,Reference Literature / UniProt,reference

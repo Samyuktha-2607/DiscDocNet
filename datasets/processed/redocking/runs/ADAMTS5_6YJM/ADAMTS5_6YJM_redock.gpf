@@ -1,0 +1,17 @@
+npts 60 60 68
+gridfld ADAMTS5_6YJM.maps.fld
+spacing 0.375
+receptor_types A C Ca HD N NA OA SA Zn
+ligand_types A C F HD N OA
+receptor ADAMTS5_6YJM.pdbqt
+gridcenter 18.264 -6.409 0.112
+smooth 0.5
+map ADAMTS5_6YJM.A.map
+map ADAMTS5_6YJM.C.map
+map ADAMTS5_6YJM.F.map
+map ADAMTS5_6YJM.HD.map
+map ADAMTS5_6YJM.N.map
+map ADAMTS5_6YJM.OA.map
+elecmap ADAMTS5_6YJM.e.map
+dsolvmap ADAMTS5_6YJM.d.map
+dielectric -0.1465

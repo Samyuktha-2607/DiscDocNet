@@ -1,0 +1,301 @@
+combination_id,compound,target_gene,pdb_id,best_binding_energy_kcal_mol,interaction_type,ligand_atom,receptor_chain,receptor_residue,receptor_atom,distance_A,angle_deg,details
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrogen Bond (Receptor Donor),O(OA),B,ASN28,ND2,3.27,150.2,"B:ASN28.ND2 -> Lig.O (3.27 A, 150.2 deg)"
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrogen Bond (Receptor Donor),O(OA),B,LYS44,NZ,3.16,145.0,"B:LYS44.NZ -> Lig.O (3.16 A, 145.0 deg)"
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrogen Bond (Receptor Donor),O(OA),B,ASP166,N,3.19,145.7,"B:ASP166.N -> Lig.O (3.19 A, 145.7 deg)"
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrogen Bond (Ligand Donor),O(OA),B,ASP166,OD1,2.58,146.4,"Lig.O -> B:ASP166.OD1 (2.58 A, 146.4 deg)"
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,VAL29,CG2,3.04,,B:VAL29 (3.04 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,ILE165,CG2,3.17,,B:ILE165 (3.17 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,LYS44,CD,3.34,,B:LYS44 (3.34 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,VAL152,CG2,3.65,,B:VAL152 (3.65 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,ASP166,CB,3.67,,B:ASP166 (3.67 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,CYS99,CB,3.78,,B:CYS99 (3.78 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,LEU21,CD1,3.79,,B:LEU21 (3.79 A)
+Baicalein_IKBKB_4KIK,Baicalein,IKBKB,4KIK,-6.67,Hydrophobic / Aromatic Contact,C(A),B,MET96,CE,3.97,,B:MET96 (3.97 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrogen Bond (Receptor Donor),O(OA),B,CYS99,N,2.81,144.2,"B:CYS99.N -> Lig.O (2.81 A, 144.2 deg)"
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrogen Bond (Receptor Donor),O(OA),B,ASP166,N,2.98,138.4,"B:ASP166.N -> Lig.O (2.98 A, 138.4 deg)"
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrogen Bond (Ligand Donor),O(OA),B,ASP166,OD1,2.59,135.5,"Lig.O -> B:ASP166.OD1 (2.59 A, 135.5 deg)"
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(C),B,LEU94,CD2,3.04,,B:LEU94 (3.04 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,ILE165,CG2,3.23,,B:ILE165 (3.23 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(C),B,ALA42,CB,3.33,,B:ALA42 (3.33 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,VAL29,CG2,3.37,,B:VAL29 (3.37 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,ASP166,CA,3.5,,B:ASP166 (3.50 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,LEU21,CB,3.51,,B:LEU21 (3.51 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,VAL152,CG1,3.51,,B:VAL152 (3.51 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,LYS44,CD,3.53,,B:LYS44 (3.53 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(C),B,TYR98,CD2,3.54,,B:TYR98 (3.54 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,MET96,CE,3.67,,B:MET96 (3.67 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,ASP103,CB,3.67,,B:ASP103 (3.67 A)
+Curcumin_IKBKB_4KIK,Curcumin,IKBKB,4KIK,-7.71,Hydrophobic / Aromatic Contact,C(A),B,GLY22,CA,3.74,,B:GLY22 (3.74 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrogen Bond (Receptor Donor),O(OA),B,ASP166,N,2.98,172.6,"B:ASP166.N -> Lig.O (2.98 A, 172.6 deg)"
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(C),B,LYS44,CD,3.23,,B:LYS44 (3.23 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(C),B,ASP166,CA,3.31,,B:ASP166 (3.31 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(C),B,MET96,CE,3.46,,B:MET96 (3.46 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(C),B,ILE165,CD1,3.51,,B:ILE165 (3.51 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(A),B,ALA42,CB,3.57,,B:ALA42 (3.57 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(C),B,VAL29,CG1,3.58,,B:VAL29 (3.58 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(A),B,LEU21,CD1,3.59,,B:LEU21 (3.59 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(A),B,CYS99,CB,3.66,,B:CYS99 (3.66 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(A),B,TYR98,CD2,3.7,,B:TYR98 (3.70 A)
+Melatonin_IKBKB_4KIK,Melatonin,IKBKB,4KIK,-6.46,Hydrophobic / Aromatic Contact,C(A),B,VAL152,CG1,3.86,,B:VAL152 (3.86 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrogen Bond (Receptor Donor),O(OA),B,CYS99,N,2.97,144.2,"B:CYS99.N -> Lig.O (2.97 A, 144.2 deg)"
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrogen Bond (Ligand Donor),O(OA),B,ASP103,OD2,2.79,136.2,"Lig.O -> B:ASP103.OD2 (2.79 A, 136.2 deg)"
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrogen Bond (Ligand Donor),O(OA),B,CYS99,O,2.78,132.6,"Lig.O -> B:CYS99.O (2.78 A, 132.6 deg)"
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrogen Bond (Ligand Donor),O(OA),B,GLU97,O,2.68,129.5,"Lig.O -> B:GLU97.O (2.68 A, 129.5 deg)"
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,GLY102,CA,3.01,,B:GLY102 (3.01 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,ILE165,CD1,3.28,,B:ILE165 (3.28 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,MET96,CE,3.41,,B:MET96 (3.41 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,VAL152,CG1,3.51,,B:VAL152 (3.51 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,ALA42,CB,3.61,,B:ALA42 (3.61 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,ASP103,CG,3.67,,B:ASP103 (3.67 A)
+Quercetin_IKBKB_4KIK,Quercetin,IKBKB,4KIK,-6.50,Hydrophobic / Aromatic Contact,C(A),B,TYR98,CD2,3.78,,B:TYR98 (3.78 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrogen Bond (Receptor Donor),O(OA),B,CYS99,N,2.8,156.4,"B:CYS99.N -> Lig.O (2.80 A, 156.4 deg)"
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrogen Bond (Receptor Donor),O(OA),B,LEU167,N,2.88,157.1,"B:LEU167.N -> Lig.O (2.88 A, 157.1 deg)"
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrogen Bond (Ligand Donor),O(OA),B,GLU97,O,3.02,162.5,"Lig.O -> B:GLU97.O (3.02 A, 162.5 deg)"
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrogen Bond (Ligand Donor),O(OA),B,GLU61,OE2,2.68,172.5,"Lig.O -> B:GLU61.OE2 (2.68 A, 172.5 deg)"
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(C),B,ILE165,CG2,3.23,,B:ILE165 (3.23 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,LYS44,CD,3.3,,B:LYS44 (3.30 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,ASP166,CA,3.34,,B:ASP166 (3.34 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,LEU21,CD1,3.39,,B:LEU21 (3.39 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,ALA42,CB,3.46,,B:ALA42 (3.46 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,LEU94,CD2,3.49,,B:LEU94 (3.49 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(C),B,MET96,CE,3.57,,B:MET96 (3.57 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,MET65,CE,3.63,,B:MET65 (3.63 A)
+Resveratrol_IKBKB_4KIK,Resveratrol,IKBKB,4KIK,-6.78,Hydrophobic / Aromatic Contact,C(A),B,VAL29,CG1,3.94,,B:VAL29 (3.94 A)
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrogen Bond (Receptor Donor),O(OA),A,LYS94,NZ,2.96,152.1,"A:LYS94.NZ -> Lig.O (2.96 A, 152.1 deg)"
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrogen Bond (Ligand Donor),O(OA),A,GLU50,OE2,2.81,164.7,"Lig.O -> A:GLU50.OE2 (2.81 A, 164.7 deg)"
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrophobic / Aromatic Contact,C(A),A,ALA59,CB,3.28,,A:ALA59 (3.28 A)
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrophobic / Aromatic Contact,C(A),A,SER45,CB,3.3,,A:SER45 (3.30 A)
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrophobic / Aromatic Contact,C(A),A,VAL3,CG2,3.39,,A:VAL3 (3.39 A)
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrophobic / Aromatic Contact,C(A),A,MET95,CG,3.45,,A:MET95 (3.45 A)
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrophobic / Aromatic Contact,C(A),A,VAL47,CG2,3.69,,A:VAL47 (3.69 A)
+Baicalein_IL1B_8C3U,Baicalein,IL1B,8C3U,-6.28,Hydrophobic / Aromatic Contact,C(A),A,PRO57,CG,3.87,,A:PRO57 (3.87 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrogen Bond (Receptor Donor),O(OA),A,LYS94,NZ,2.89,133.0,"A:LYS94.NZ -> Lig.O (2.89 A, 133.0 deg)"
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrogen Bond (Receptor Donor),O(OA),A,MET95,N,2.9,162.1,"A:MET95.N -> Lig.O (2.90 A, 162.1 deg)"
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrogen Bond (Receptor Donor),O(OA),A,LYS97,NZ,3.06,137.0,"A:LYS97.NZ -> Lig.O (3.06 A, 137.0 deg)"
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(A),A,PRO57,CG,3.04,,A:PRO57 (3.04 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(C),A,VAL100,CG2,3.2,,A:VAL100 (3.20 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(C),A,VAL47,CG2,3.22,,A:VAL47 (3.22 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(C),A,GLU50,CD,3.37,,A:GLU50 (3.37 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(C),A,MET95,CB,3.48,,A:MET95 (3.48 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(C),A,LYS97,CB,3.51,,A:LYS97 (3.51 A)
+Curcumin_IL1B_8C3U,Curcumin,IL1B,8C3U,-5.14,Hydrophobic / Aromatic Contact,C(C),A,LYS94,CE,3.58,,A:LYS94 (3.58 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrogen Bond (Receptor Donor),O(OA),A,LYS94,NZ,3.16,170.7,"A:LYS94.NZ -> Lig.O (3.16 A, 170.7 deg)"
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrogen Bond (Ligand Donor),N(N),A,GLU50,OE1,3.06,130.7,"Lig.N -> A:GLU50.OE1 (3.06 A, 130.7 deg)"
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrogen Bond (Ligand Donor),N(N),A,GLU50,OE2,3.06,142.2,"Lig.N -> A:GLU50.OE2 (3.06 A, 142.2 deg)"
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(C),A,VAL3,CG1,3.32,,A:VAL3 (3.32 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(C),A,MET95,CG,3.35,,A:MET95 (3.35 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(A),A,VAL47,CG2,3.45,,A:VAL47 (3.45 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(A),A,PRO57,CB,3.47,,A:PRO57 (3.47 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(C),A,PHE46,CA,3.52,,A:PHE46 (3.52 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(C),A,SER45,CB,3.54,,A:SER45 (3.54 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(C),A,PRO91,CB,3.55,,A:PRO91 (3.55 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(C),A,LYS94,CD,3.76,,A:LYS94 (3.76 A)
+Melatonin_IL1B_8C3U,Melatonin,IL1B,8C3U,-5.87,Hydrophobic / Aromatic Contact,C(A),A,GLU50,CD,3.91,,A:GLU50 (3.91 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrogen Bond (Receptor Donor),O(OA),A,MET95,N,2.95,154.7,"A:MET95.N -> Lig.O (2.95 A, 154.7 deg)"
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrogen Bond (Ligand Donor),O(OA),A,LYS92,O,2.71,152.9,"Lig.O -> A:LYS92.O (2.71 A, 152.9 deg)"
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrogen Bond (Ligand Donor),O(OA),A,GLU50,OE2,2.79,149.8,"Lig.O -> A:GLU50.OE2 (2.79 A, 149.8 deg)"
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,MET95,CG,3.25,,A:MET95 (3.25 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,VAL47,CG2,3.33,,A:VAL47 (3.33 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,PRO57,CG,3.47,,A:PRO57 (3.47 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,SER45,C,3.52,,A:SER45 (3.52 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,ALA59,CB,3.53,,A:ALA59 (3.53 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,VAL58,C,3.69,,A:VAL58 (3.69 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,VAL3,CG2,3.89,,A:VAL3 (3.89 A)
+Quercetin_IL1B_8C3U,Quercetin,IL1B,8C3U,-5.12,Hydrophobic / Aromatic Contact,C(A),A,GLU50,CD,3.94,,A:GLU50 (3.94 A)
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrogen Bond (Receptor Donor),O(OA),A,MET95,N,3.17,149.9,"A:MET95.N -> Lig.O (3.17 A, 149.9 deg)"
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrogen Bond (Receptor Donor),O(OA),A,LYS97,NZ,2.75,152.0,"A:LYS97.NZ -> Lig.O (2.75 A, 152.0 deg)"
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrogen Bond (Ligand Donor),O(OA),A,LYS92,O,2.84,122.7,"Lig.O -> A:LYS92.O (2.84 A, 122.7 deg)"
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrophobic / Aromatic Contact,C(C),A,VAL100,CG2,3.35,,A:VAL100 (3.35 A)
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrophobic / Aromatic Contact,C(A),A,MET95,CG,3.44,,A:MET95 (3.44 A)
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrophobic / Aromatic Contact,C(A),A,LYS97,CE,3.61,,A:LYS97 (3.61 A)
+Resveratrol_IL1B_8C3U,Resveratrol,IL1B,8C3U,-5.39,Hydrophobic / Aromatic Contact,C(A),A,PRO57,CB,3.69,,A:PRO57 (3.69 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrogen Bond (Receptor Donor),O(OA),A,THR226,OG1,3.13,139.6,"A:THR226.OG1 -> Lig.O (3.13 A, 139.6 deg)"
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrogen Bond (Receptor Donor),O(OA),A,THR226,N,3.01,154.1,"A:THR226.N -> Lig.O (3.01 A, 154.1 deg)"
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrogen Bond (Receptor Donor),O(OA),A,LYS228,NZ,2.76,153.7,"A:LYS228.NZ -> Lig.O (2.76 A, 153.7 deg)"
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrogen Bond (Receptor Donor),O(OA),A,MET232,N,2.78,137.8,"A:MET232.N -> Lig.O (2.78 A, 137.8 deg)"
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrogen Bond (Ligand Donor),O(OA),A,MET232,O,2.5,121.5,"Lig.O -> A:MET232.O (2.50 A, 121.5 deg)"
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,LEU197,CD2,3.45,,A:LEU197 (3.45 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,THR224,C,3.56,,A:THR224 (3.56 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,PHE220,CB,3.59,,A:PHE220 (3.59 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,TYR225,CA,3.65,,A:TYR225 (3.65 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,LEU218,C,3.69,,A:LEU218 (3.69 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,LYS228,CE,3.8,,A:LYS228 (3.80 A)
+Baicalein_MMP13_2OW9,Baicalein,MMP13,2OW9,-8.14,Hydrophobic / Aromatic Contact,C(A),A,THR226,CG2,3.82,,A:THR226 (3.82 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrogen Bond (Receptor Donor),O(OA),A,THR224,N,3.27,154.9,"A:THR224.N -> Lig.O (3.27 A, 154.9 deg)"
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrogen Bond (Receptor Donor),O(OA),A,LYS228,NZ,2.9,145.8,"A:LYS228.NZ -> Lig.O (2.90 A, 145.8 deg)"
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrogen Bond (Receptor Donor),O(OA),A,MET232,N,2.86,145.8,"A:MET232.N -> Lig.O (2.86 A, 145.8 deg)"
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(A),A,VAL198,CA,3.18,,A:VAL198 (3.18 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(A),A,HIS201,CD2,3.31,,A:HIS201 (3.31 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(C),A,TYR223,CA,3.44,,A:TYR223 (3.44 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(A),A,PHE231,CD1,3.46,,A:PHE231 (3.46 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(C),A,LEU197,CD1,3.49,,A:LEU197 (3.49 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(C),A,PRO234,CG,3.5,,A:PRO234 (3.50 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(C),A,ILE222,C,3.57,,A:ILE222 (3.57 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(C),A,LEU218,CA,3.66,,A:LEU218 (3.66 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(A),A,PRO221,C,3.89,,A:PRO221 (3.89 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(C),A,ALA217,C,3.94,,A:ALA217 (3.94 A)
+Curcumin_MMP13_2OW9,Curcumin,MMP13,2OW9,-10.59,Hydrophobic / Aromatic Contact,C(A),A,LYS228,CE,4.0,,A:LYS228 (4.00 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrogen Bond (Ligand Donor),N(N),A,GLY162,O,3.14,166.0,"Lig.N -> A:GLY162.O (3.14 A, 166.0 deg)"
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrogen Bond (Ligand Donor),N(N),A,PHE220,O,2.88,128.9,"Lig.N -> A:PHE220.O (2.88 A, 128.9 deg)"
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Metal Contact (Zn),O(OA),A,ZN601,ZN,1.75,,A:ZN601.ZN <-> Lig.O (1.75 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(A),A,LEU164,CD1,3.02,,A:LEU164 (3.02 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,HIS201,CE1,3.12,,A:HIS201 (3.12 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,PRO221,C,3.37,,A:PRO221 (3.37 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,HIS205,CE1,3.41,,A:HIS205 (3.41 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,HIS166,CA,3.51,,A:HIS166 (3.51 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,GLU202,CD,3.6,,A:GLU202 (3.60 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,TYR223,CA,3.75,,A:TYR223 (3.75 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(A),A,LEU163,CA,3.89,,A:LEU163 (3.89 A)
+Melatonin_MMP13_2OW9,Melatonin,MMP13,2OW9,-8.45,Hydrophobic / Aromatic Contact,C(C),A,ILE222,C,3.93,,A:ILE222 (3.93 A)
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrogen Bond (Receptor Donor),O(OA),A,THR226,OG1,3.49,133.0,"A:THR226.OG1 -> Lig.O (3.49 A, 133.0 deg)"
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrogen Bond (Receptor Donor),O(OA),A,LYS228,NZ,2.84,172.9,"A:LYS228.NZ -> Lig.O (2.84 A, 172.9 deg)"
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrogen Bond (Receptor Donor),O(OA),A,MET232,N,3.12,155.8,"A:MET232.N -> Lig.O (3.12 A, 155.8 deg)"
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrogen Bond (Ligand Donor),O(OA),A,ILE222,O,2.9,149.3,"Lig.O -> A:ILE222.O (2.90 A, 149.3 deg)"
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrogen Bond (Ligand Donor),O(OA),A,GLY216,O,3.08,139.2,"Lig.O -> A:GLY216.O (3.08 A, 139.2 deg)"
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrogen Bond (Ligand Donor),O(OA),A,MET232,O,3.08,157.0,"Lig.O -> A:MET232.O (3.08 A, 157.0 deg)"
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrophobic / Aromatic Contact,C(A),A,LEU218,CD1,3.36,,A:LEU218 (3.36 A)
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrophobic / Aromatic Contact,C(A),A,LEU197,CD1,3.67,,A:LEU197 (3.67 A)
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrophobic / Aromatic Contact,C(A),A,PRO234,CG,3.95,,A:PRO234 (3.95 A)
+Quercetin_MMP13_2OW9,Quercetin,MMP13,2OW9,-7.59,Hydrophobic / Aromatic Contact,C(A),A,LYS228,CE,3.99,,A:LYS228 (3.99 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrogen Bond (Receptor Donor),O(OA),A,LEU164,N,2.89,144.6,"A:LEU164.N -> Lig.O (2.89 A, 144.6 deg)"
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrogen Bond (Ligand Donor),O(OA),A,GLU202,OE1,2.84,136.9,"Lig.O -> A:GLU202.OE1 (2.84 A, 136.9 deg)"
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrogen Bond (Ligand Donor),O(OA),A,THR224,O,3.39,155.7,"Lig.O -> A:THR224.O (3.39 A, 155.7 deg)"
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Metal Contact (Zn),O(OA),A,ZN601,ZN,1.95,,A:ZN601.ZN <-> Lig.O (1.95 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrophobic / Aromatic Contact,C(A),A,HIS201,CD2,3.08,,A:HIS201 (3.08 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrophobic / Aromatic Contact,C(A),A,TYR223,CA,3.43,,A:TYR223 (3.43 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrophobic / Aromatic Contact,C(A),A,LEU164,CD1,3.46,,A:LEU164 (3.46 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrophobic / Aromatic Contact,C(A),A,LEU197,CG,3.54,,A:LEU197 (3.54 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrophobic / Aromatic Contact,C(A),A,ILE222,C,3.63,,A:ILE222 (3.63 A)
+Resveratrol_MMP13_2OW9,Resveratrol,MMP13,2OW9,-8.69,Hydrophobic / Aromatic Contact,C(A),A,PRO221,C,3.94,,A:PRO221 (3.94 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrogen Bond (Receptor Donor),O(OA),A,ARG578,NH1,3.31,123.8,"A:ARG578.NH1 -> Lig.O (3.31 A, 123.8 deg)"
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrogen Bond (Receptor Donor),O(OA),A,ARG578,NH2,2.93,133.4,"A:ARG578.NH2 -> Lig.O (2.93 A, 133.4 deg)"
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrogen Bond (Receptor Donor),O(OA),A,THR659,OG1,2.71,148.6,"A:THR659.OG1 -> Lig.O (2.71 A, 148.6 deg)"
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrogen Bond (Ligand Donor),O(OA),A,ASP662,OD1,3.18,158.3,"Lig.O -> A:ASP662.OD1 (3.18 A, 158.3 deg)"
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,PHE575,CZ,3.3,,A:PHE575 (3.30 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,VAL414,CG2,3.36,,A:VAL414 (3.36 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,PHE410,CZ,3.39,,A:PHE410 (3.39 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,ILE411,CD1,3.43,,A:ILE411 (3.43 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,TYR632,CZ,3.61,,A:TYR632 (3.61 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,MET408,CE,3.71,,A:MET408 (3.71 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,ARG578,CZ,3.77,,A:ARG578 (3.77 A)
+Baicalein_NLRP3_9HG4,Baicalein,NLRP3,9HG4,-5.96,Hydrophobic / Aromatic Contact,C(A),A,ALA228,C,3.89,,A:ALA228 (3.89 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Receptor Donor),O(OA),A,ALA228,N,2.9,149.4,"A:ALA228.N -> Lig.O (2.90 A, 149.4 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Receptor Donor),O(OA),A,ARG351,NE,3.11,171.8,"A:ARG351.NE -> Lig.O (3.11 A, 171.8 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Receptor Donor),O(OA),A,TYR565,OH,3.26,128.8,"A:TYR565.OH -> Lig.O (3.26 A, 128.8 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Receptor Donor),O(OA),A,SER626,N,2.66,139.8,"A:SER626.N -> Lig.O (2.66 A, 139.8 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Receptor Donor),O(OA),A,TYR632,OH,3.39,132.6,"A:TYR632.OH -> Lig.O (3.39 A, 132.6 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Receptor Donor),O(OA),A,THR659,OG1,2.68,146.4,"A:THR659.OG1 -> Lig.O (2.68 A, 146.4 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Ligand Donor),O(OA),A,ASP662,OD1,3.11,163.5,"Lig.O -> A:ASP662.OD1 (3.11 A, 163.5 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrogen Bond (Ligand Donor),O(OA),A,GLN624,O,2.75,133.3,"Lig.O -> A:GLN624.O (2.75 A, 133.3 deg)"
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,VAL353,CB,3.18,,A:VAL353 (3.18 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,ILE574,CD1,3.26,,A:ILE574 (3.26 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,PHE575,CZ,3.45,,A:PHE575 (3.45 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(A),A,GLU629,CG,3.52,,A:GLU629 (3.52 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,TYR565,CE2,3.61,,A:TYR565 (3.61 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,ILE411,CD1,3.62,,A:ILE411 (3.62 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,GLN624,C,3.65,,A:GLN624 (3.65 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,PRO625,CA,3.66,,A:PRO625 (3.66 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,ALA227,CB,3.67,,A:ALA227 (3.67 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(C),A,TYR632,CE2,3.79,,A:TYR632 (3.79 A)
+Curcumin_NLRP3_9HG4,Curcumin,NLRP3,9HG4,-8.33,Hydrophobic / Aromatic Contact,C(A),A,PHE410,CZ,3.99,,A:PHE410 (3.99 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrogen Bond (Receptor Donor),O(OA),A,ALA227,N,2.94,166.0,"A:ALA227.N -> Lig.O (2.94 A, 166.0 deg)"
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrogen Bond (Receptor Donor),O(OA),A,ARG578,NH1,3.48,135.7,"A:ARG578.NH1 -> Lig.O (3.48 A, 135.7 deg)"
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrogen Bond (Receptor Donor),O(OA),A,ARG578,NH2,2.97,166.8,"A:ARG578.NH2 -> Lig.O (2.97 A, 166.8 deg)"
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrogen Bond (Ligand Donor),N(N),A,ASP662,OD2,2.87,127.4,"Lig.N -> A:ASP662.OD2 (2.87 A, 127.4 deg)"
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrogen Bond (Ligand Donor),N(N),A,GLU369,OE1,3.0,145.2,"Lig.N -> A:GLU369.OE1 (3.00 A, 145.2 deg)"
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(A),A,THR659,CG2,3.1,,A:THR659 (3.10 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(C),A,GLY226,CA,3.28,,A:GLY226 (3.28 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(C),A,GLU369,CG,3.39,,A:GLU369 (3.39 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(A),A,TYR632,CE1,3.42,,A:TYR632 (3.42 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(C),A,GLN225,C,3.78,,A:GLN225 (3.78 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(C),A,PHE410,CE2,3.79,,A:PHE410 (3.79 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(A),A,ASP662,CG,3.83,,A:ASP662 (3.83 A)
+Melatonin_NLRP3_9HG4,Melatonin,NLRP3,9HG4,-5.93,Hydrophobic / Aromatic Contact,C(C),A,ALA227,CB,3.87,,A:ALA227 (3.87 A)
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrogen Bond (Receptor Donor),O(OA),A,ALA228,N,2.62,144.3,"A:ALA228.N -> Lig.O (2.62 A, 144.3 deg)"
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrogen Bond (Receptor Donor),O(OA),A,ARG351,NE,2.95,121.5,"A:ARG351.NE -> Lig.O (2.95 A, 121.5 deg)"
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrogen Bond (Receptor Donor),O(OA),A,ARG578,NH2,3.2,166.4,"A:ARG578.NH2 -> Lig.O (3.20 A, 166.4 deg)"
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrogen Bond (Receptor Donor),O(OA),A,SER626,N,2.95,145.0,"A:SER626.N -> Lig.O (2.95 A, 145.0 deg)"
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrogen Bond (Ligand Donor),O(OA),A,GLN624,O,2.46,149.1,"Lig.O -> A:GLN624.O (2.46 A, 149.1 deg)"
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrogen Bond (Ligand Donor),O(OA),A,GLU629,OE1,2.94,134.7,"Lig.O -> A:GLU629.OE1 (2.94 A, 134.7 deg)"
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrophobic / Aromatic Contact,C(A),A,ALA227,CB,3.73,,A:ALA227 (3.73 A)
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrophobic / Aromatic Contact,C(A),A,GLU629,CB,3.81,,A:GLU629 (3.81 A)
+Quercetin_NLRP3_9HG4,Quercetin,NLRP3,9HG4,-5.63,Hydrophobic / Aromatic Contact,C(A),A,VAL353,CA,3.96,,A:VAL353 (3.96 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrogen Bond (Receptor Donor),O(OA),A,ARG578,NH2,2.88,151.8,"A:ARG578.NH2 -> Lig.O (2.88 A, 151.8 deg)"
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrogen Bond (Receptor Donor),O(OA),A,THR659,OG1,2.98,149.6,"A:THR659.OG1 -> Lig.O (2.98 A, 149.6 deg)"
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrogen Bond (Ligand Donor),O(OA),A,ASP662,OD1,3.2,169.3,"Lig.O -> A:ASP662.OD1 (3.20 A, 169.3 deg)"
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrogen Bond (Ligand Donor),O(OA),A,TYR443,OH,2.71,168.7,"Lig.O -> A:TYR443.OH (2.71 A, 168.7 deg)"
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(C),A,ILE411,CD1,3.09,,A:ILE411 (3.09 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,VAL414,CG2,3.29,,A:VAL414 (3.29 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,TYR632,CZ,3.51,,A:TYR632 (3.51 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,PHE410,CZ,3.54,,A:PHE410 (3.54 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,MET408,CE,3.67,,A:MET408 (3.67 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,TYR443,CE1,3.89,,A:TYR443 (3.89 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,LEU413,CD2,3.97,,A:LEU413 (3.97 A)
+Resveratrol_NLRP3_9HG4,Resveratrol,NLRP3,9HG4,-5.87,Hydrophobic / Aromatic Contact,C(A),A,THR439,CB,3.98,,A:THR439 (3.98 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrogen Bond (Receptor Donor),O(OA),A,GLN320,NE2,2.76,133.9,"A:GLN320.NE2 -> Lig.O (2.76 A, 133.9 deg)"
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrogen Bond (Ligand Donor),O(OA),A,GLU315,O,2.87,136.2,"Lig.O -> A:GLU315.O (2.87 A, 136.2 deg)"
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrogen Bond (Ligand Donor),O(OA),A,TYR317,O,2.96,125.0,"Lig.O -> A:TYR317.O (2.96 A, 125.0 deg)"
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Cofactor Contact (NAD),C(A),A,NAD602,70,3.62,,A:NAD602.70 <-> Lig.C (3.62 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,ILE270,CG2,3.04,,A:ILE270 (3.04 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,ASP348,CB,3.22,,A:ASP348 (3.22 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,ILE347,CG1,3.28,,A:ILE347 (3.28 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,ILE316,CG2,3.29,,A:ILE316 (3.29 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,PHE273,CE1,3.47,,A:PHE273 (3.47 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,ASN346,CA,3.48,,A:ASN346 (3.48 A)
+Baicalein_SIRT1_4I5I,Baicalein,SIRT1,4I5I,-7.60,Hydrophobic / Aromatic Contact,C(A),A,PHE321,CE1,3.68,,A:PHE321 (3.68 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrogen Bond (Receptor Donor),O(OA),A,GLN320,NE2,2.79,149.3,"A:GLN320.NE2 -> Lig.O (2.79 A, 149.3 deg)"
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrogen Bond (Ligand Donor),O(OA),A,VAL412,O,2.69,137.9,"Lig.O -> A:VAL412.O (2.69 A, 137.9 deg)"
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Cofactor Contact (NAD),C(A),A,NAD602,66,3.1,,A:NAD602.66 <-> Lig.C (3.10 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(C),A,PHE413,CD2,3.04,,A:PHE413 (3.04 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,ASP348,CB,3.05,,A:ASP348 (3.05 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,HIS363,CB,3.12,,A:HIS363 (3.12 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(C),A,ILE270,CG2,3.19,,A:ILE270 (3.19 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,ILE347,CG2,3.23,,A:ILE347 (3.23 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(C),A,PRO318,CA,3.31,,A:PRO318 (3.31 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(C),A,PHE273,CZ,3.32,,A:PHE273 (3.32 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(C),A,PHE297,CB,3.33,,A:PHE297 (3.33 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,ILE316,CA,3.38,,A:ILE316 (3.38 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,PHE321,CE1,3.44,,A:PHE321 (3.44 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(C),A,VAL412,C,3.67,,A:VAL412 (3.67 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,TYR317,C,3.89,,A:TYR317 (3.89 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,GLU315,C,3.99,,A:GLU315 (3.99 A)
+Curcumin_SIRT1_4I5I,Curcumin,SIRT1,4I5I,-10.18,Hydrophobic / Aromatic Contact,C(A),A,ILE411,CB,4.0,,A:ILE411 (4.00 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrogen Bond (Receptor Donor),O(OA),A,GLY319,N,3.36,120.2,"A:GLY319.N -> Lig.O (3.36 A, 120.2 deg)"
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrogen Bond (Receptor Donor),O(OA),A,GLN320,N,2.7,143.3,"A:GLN320.N -> Lig.O (2.70 A, 143.3 deg)"
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrogen Bond (Receptor Donor),O(OA),A,ILE347,N,3.0,171.2,"A:ILE347.N -> Lig.O (3.00 A, 171.2 deg)"
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrogen Bond (Ligand Donor),N(N),A,ASP348,O,2.97,155.4,"Lig.N -> A:ASP348.O (2.97 A, 155.4 deg)"
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,LEU350,CD2,3.08,,A:LEU350 (3.08 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,ASP348,CA,3.14,,A:ASP348 (3.14 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(A),A,ILE270,CG2,3.14,,A:ILE270 (3.14 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(A),A,ILE347,CG1,3.2,,A:ILE347 (3.20 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(A),A,ILE316,CA,3.21,,A:ILE316 (3.21 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,PRO318,CA,3.42,,A:PRO318 (3.42 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,PHE321,CD1,3.54,,A:PHE321 (3.54 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,ASN346,CA,3.61,,A:ASN346 (3.61 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,TYR317,C,3.75,,A:TYR317 (3.75 A)
+Melatonin_SIRT1_4I5I,Melatonin,SIRT1,4I5I,-7.95,Hydrophobic / Aromatic Contact,C(C),A,PHE273,CE1,3.94,,A:PHE273 (3.94 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrogen Bond (Receptor Donor),O(OA),A,GLN320,NE2,2.81,131.1,"A:GLN320.NE2 -> Lig.O (2.81 A, 131.1 deg)"
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrogen Bond (Receptor Donor),O(OA),A,ILE347,N,3.27,148.2,"A:ILE347.N -> Lig.O (3.27 A, 148.2 deg)"
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrogen Bond (Ligand Donor),O(OA),A,GLU315,O,2.82,133.6,"Lig.O -> A:GLU315.O (2.82 A, 133.6 deg)"
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Cofactor Contact (NAD),O(OA),A,NAD602,70,3.42,,A:NAD602.70 <-> Lig.O (3.42 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Cofactor Contact (NAD),C(A),A,NAD602,64,3.72,,A:NAD602.64 <-> Lig.C (3.72 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,ILE347,CG1,3.08,,A:ILE347 (3.08 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,ILE316,CA,3.25,,A:ILE316 (3.25 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,ILE270,CG2,3.26,,A:ILE270 (3.26 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,PHE273,CZ,3.27,,A:PHE273 (3.27 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,ASP348,CB,3.39,,A:ASP348 (3.39 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,PHE321,CE1,3.72,,A:PHE321 (3.72 A)
+Quercetin_SIRT1_4I5I,Quercetin,SIRT1,4I5I,-7.23,Hydrophobic / Aromatic Contact,C(A),A,ASN346,CA,3.77,,A:ASN346 (3.77 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrogen Bond (Ligand Donor),O(OA),A,TYR317,O,2.79,139.4,"Lig.O -> A:TYR317.O (2.79 A, 139.4 deg)"
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrogen Bond (Ligand Donor),O(OA),A,GLU315,O,2.61,171.2,"Lig.O -> A:GLU315.O (2.61 A, 171.2 deg)"
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrogen Bond (Ligand Donor),O(OA),A,GLN345,O,2.81,157.8,"Lig.O -> A:GLN345.O (2.81 A, 157.8 deg)"
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Cofactor Contact (NAD),O(OA),A,NAD602,70,2.99,,A:NAD602.70 <-> Lig.O (2.99 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,PHE321,CE1,3.05,,A:PHE321 (3.05 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,ILE347,CG1,3.14,,A:ILE347 (3.14 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,ASP348,CB,3.23,,A:ASP348 (3.23 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,ASN346,CA,3.25,,A:ASN346 (3.25 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,ILE316,CA,3.45,,A:ILE316 (3.45 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,ILE270,CG2,3.48,,A:ILE270 (3.48 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,PHE273,CE1,3.52,,A:PHE273 (3.52 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,TYR317,C,3.74,,A:TYR317 (3.74 A)
+Resveratrol_SIRT1_4I5I,Resveratrol,SIRT1,4I5I,-7.34,Hydrophobic / Aromatic Contact,C(A),A,PRO318,CA,3.88,,A:PRO318 (3.88 A)

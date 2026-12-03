@@ -1,0 +1,16 @@
+npts 86 72 60                        # num.grid points in xyz
+gridfld MMP7_7WXX.maps.fld                 # grid_data_file
+spacing 0.375                          # spacing(A)
+receptor_types A C Ca HD N NA OA SA Zn   # receptor atom types
+ligand_types A C HD N OA               # ligand atom types
+receptor MMP7_7WXX.pdbqt                  # macromolecule
+gridcenter -34.437 -17.165 -8.272       # xyz-coordinates or auto
+smooth 0.5                             # store minimum energy w/in rad(A)
+map MMP7_7WXX.A.map                     # atom-specific affinity map
+map MMP7_7WXX.C.map                     # atom-specific affinity map
+map MMP7_7WXX.HD.map                     # atom-specific affinity map
+map MMP7_7WXX.N.map                     # atom-specific affinity map
+map MMP7_7WXX.OA.map                     # atom-specific affinity map
+elecmap MMP7_7WXX.e.map                    # electrostatic potential map
+dsolvmap MMP7_7WXX.d.map                   # desolvation potential map
+dielectric -0.1465                     # <0, AD4 distance-dep.diel;>0, constant

@@ -1,0 +1,15 @@
+disease_id	disease_name	targetId	target.approvedSymbol	target.approvedName	biotype	globalScore	datasourceScores	datatypeScores
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000125538	IL1B	interleukin 1 beta	protein_coding	0.107910	europepmc:0.8875	literature:0.8875
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000162711	NLRP3	NLR family pyrin domain containing 3	protein_coding	0.100182	europepmc:0.8240	literature:0.8240
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000232810	TNF	tumor necrosis factor	protein_coding	0.099517	europepmc:0.8185	literature:0.8185
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000157766	ACAN	aggrecan	protein_coding	0.096702	europepmc:0.7953	literature:0.7953
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000096717	SIRT1	sirtuin 1	protein_coding	0.091337	europepmc:0.7512	literature:0.7512
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000168610	STAT3	signal transducer and activator of transcription 3	protein_coding	0.090807	europepmc:0.7469	literature:0.7469
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000136244	IL6	interleukin 6	protein_coding	0.066253	europepmc:0.5449	literature:0.5449
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000100644	HIF1A	hypoxia inducible factor 1 subunit alpha	protein_coding	0.059175	europepmc:0.4867	literature:0.4867
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000154736	ADAMTS5	ADAM metallopeptidase with thrombospondin type 1 motif 5	protein_coding	0.043480	europepmc:0.3576	literature:0.3576
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000125398	SOX9	SRY-box transcription factor 9	protein_coding	0.042673	europepmc:0.3510	literature:0.3510
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000137745	MMP13	matrix metallopeptidase 13	protein_coding	0.036580	europepmc:0.3009	literature:0.3009
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000139219	COL2A1	collagen type II alpha 1 chain	protein_coding	0.030685	europepmc:0.2524	literature:0.2524
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000137673	MMP7	matrix metallopeptidase 7	protein_coding	0.025262	europepmc:0.2078	literature:0.2078
+MONDO_0011385	intervertebral disk degenerative disorder	ENSG00000104365	IKBKB	inhibitor of nuclear factor kappa B kinase subunit beta	protein_coding	0.015317	europepmc:0.1260	literature:0.1260

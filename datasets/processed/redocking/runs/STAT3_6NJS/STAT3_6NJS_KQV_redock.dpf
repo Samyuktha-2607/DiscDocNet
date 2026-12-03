@@ -1,0 +1,44 @@
+autodock_parameter_version 4.2
+outlev 1
+intelec
+seed 20261203
+ligand_types A C F HD N OA P
+fld STAT3_6NJS.maps.fld
+map STAT3_6NJS.A.map
+map STAT3_6NJS.C.map
+map STAT3_6NJS.F.map
+map STAT3_6NJS.HD.map
+map STAT3_6NJS.N.map
+map STAT3_6NJS.OA.map
+map STAT3_6NJS.P.map
+elecmap STAT3_6NJS.e.map
+desolvmap STAT3_6NJS.d.map
+move STAT3_6NJS_KQV.pdbqt
+about 13.028 55.637 0.250
+tran0 random
+quaternion0 random
+dihe0 random
+torsdof 16
+rmstol 2.0
+extnrg 1000.0
+e0max 0.0 10000
+ga_pop_size 150
+ga_num_evals 2500000
+ga_num_generations 27000
+ga_elitism 1
+ga_mutation_rate 0.02
+ga_crossover_rate 0.8
+ga_window_size 10
+ga_cauchy_alpha 0.0
+ga_cauchy_beta 1.0
+set_ga
+sw_max_its 300
+sw_max_succ 4
+sw_max_fail 4
+sw_rho 1.0
+sw_lb_rho 0.01
+ls_search_freq 0.06
+set_psw1
+unbound_model bound
+ga_run 20
+analysis

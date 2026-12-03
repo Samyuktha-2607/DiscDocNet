@@ -1,0 +1,16 @@
+npts 62 60 60
+gridfld MMP13_2OW9.maps.fld
+spacing 0.375
+receptor_types A C Ca HD N NA OA SA Zn
+ligand_types A C N OA S
+receptor MMP13_2OW9.pdbqt
+gridcenter 52.703 9.864 10.668
+smooth 0.5
+map MMP13_2OW9.A.map
+map MMP13_2OW9.C.map
+map MMP13_2OW9.N.map
+map MMP13_2OW9.OA.map
+map MMP13_2OW9.S.map
+elecmap MMP13_2OW9.e.map
+dsolvmap MMP13_2OW9.d.map
+dielectric -0.1465

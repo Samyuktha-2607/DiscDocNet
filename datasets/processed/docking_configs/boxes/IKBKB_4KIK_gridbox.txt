@@ -1,0 +1,10 @@
+receptor = IKBKB_4KIK.pdbqt
+center_x = -13.758
+center_y = -32.094
+center_z = -73.614
+size_x = 22.500
+size_y = 22.500
+size_z = 22.500
+npts = 60 60 60
+spacing = 0.375
+reference_pocket = IKBKB_4KIK_KSA.pdb

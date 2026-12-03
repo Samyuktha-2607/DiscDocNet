@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1250" viewBox="0 0 2200 1250" font-family="Segoe UI, Arial, sans-serif">
+<rect width="2200" height="1250" fill="#F8FAFC"/>
+<text x="50" y="54" font-size="28" font-weight="700" fill="#0F2942">DiscDockNet Enrichment Summary: Primary IVDD Background vs. Genome-Wide Sensitivity</text>
+<text x="50" y="88" font-size="16" fill="#475569">Foreground: 14 curated human IVDD targets | Primary BG: 1,896 IVDD protein-coding genes | Secondary BG: Annotated human proteome</text>
+<rect x="40" y="115" width="1040" height="1075" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="1110" y="115" width="1050" height="1075" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="70" y="158" font-size="20" font-weight="700" fill="#0F2942">A. Significant Term Counts (FDR &lt; 0.05) — Separate Backgrounds</text>
+<text x="1140" y="158" font-size="20" font-weight="700" fill="#0F2942">B. Primary IVDD-Background Best Adjusted FDR (-log10 FDR)</text>
+<text x="70" y="268" font-size="15" font-weight="700" fill="#0F2942">GO:BP (2360 tested)</text>
+<text x="70" y="290" font-size="13" fill="#0D9488">Primary N=1,865</text>
+<text x="70" y="312" font-size="13" fill="#64748B">Genome N=20,972</text>
+<rect x="270" y="254" width="146.7" height="32" rx="5" fill="#0D9488"/>
+<text x="428.7" y="276" font-size="14" font-weight="700" fill="#0F2942">546 significant (FDR &lt; 0.05)</text>
+<rect x="270" y="296" width="480.0" height="32" rx="5" fill="#94A3B8"/>
+<text x="762.0" y="318" font-size="13" fill="#475569">1786 significant (genome-wide ref)</text>
+<text x="70" y="473" font-size="15" font-weight="700" fill="#0F2942">GO:MF (217 tested)</text>
+<text x="70" y="495" font-size="13" fill="#0D9488">Primary N=1,877</text>
+<text x="70" y="517" font-size="13" fill="#64748B">Genome N=20,208</text>
+<rect x="270" y="459" width="4.0" height="32" rx="5" fill="#F59E0B"/>
+<text x="286.0" y="481" font-size="14" font-weight="700" fill="#92400E">0 significant (FDR &lt; 0.05)</text>
+<rect x="270" y="501" width="23.1" height="32" rx="5" fill="#94A3B8"/>
+<text x="305.1" y="523" font-size="13" fill="#475569">86 significant (genome-wide ref)</text>
+<text x="70" y="678" font-size="15" font-weight="700" fill="#0F2942">GO:CC (132 tested)</text>
+<text x="70" y="700" font-size="13" fill="#0D9488">Primary N=1,892</text>
+<text x="70" y="722" font-size="13" fill="#64748B">Genome N=22,155</text>
+<rect x="270" y="664" width="4.0" height="32" rx="5" fill="#F59E0B"/>
+<text x="286.0" y="686" font-size="14" font-weight="700" fill="#92400E">0 significant (FDR &lt; 0.05)</text>
+<rect x="270" y="706" width="7.3" height="32" rx="5" fill="#94A3B8"/>
+<text x="289.3" y="728" font-size="13" fill="#475569">27 significant (genome-wide ref)</text>
+<text x="70" y="883" font-size="15" font-weight="700" fill="#0F2942">KEGG (127 tested)</text>
+<text x="70" y="905" font-size="13" fill="#0D9488">Primary N=1,365</text>
+<text x="70" y="927" font-size="13" fill="#64748B">Genome N=8,716</text>
+<rect x="270" y="869" width="12.4" height="32" rx="5" fill="#0D9488"/>
+<text x="294.4" y="891" font-size="14" font-weight="700" fill="#0F2942">46 significant (FDR &lt; 0.05)</text>
+<rect x="270" y="911" width="19.9" height="32" rx="5" fill="#94A3B8"/>
+<text x="301.9" y="933" font-size="13" fill="#475569">74 significant (genome-wide ref)</text>
+<text x="1508" y="235.7" text-anchor="end" font-size="13" fill="#0F2942">[GO:CC] collagen type II trimer</text>
+<rect x="1520" y="218.7" width="75.6" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="235.7" font-size="12" fill="#0F2942">FDR=1.95e-01 (k=1)</text>
+<text x="1508" y="289.2" text-anchor="end" font-size="13" fill="#0F2942">[GO:CC] euchromatin</text>
+<rect x="1520" y="272.2" width="75.6" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="289.2" font-size="12" fill="#0F2942">FDR=1.95e-01 (k=2)</text>
+<text x="1508" y="342.6" text-anchor="end" font-size="13" fill="#0F2942">[GO:CC] extracellular matrix</text>
+<rect x="1520" y="325.6" width="119.5" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="342.6" font-size="12" fill="#0F2942">FDR=7.56e-02 (k=5)</text>
+<text x="1508" y="396.0" text-anchor="end" font-size="13" fill="#0F2942">[GO:CC] external encapsulating structure</text>
+<rect x="1520" y="379.0" width="119.5" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="396.0" font-size="12" fill="#0F2942">FDR=7.56e-02 (k=5)</text>
+<text x="1508" y="449.5" text-anchor="end" font-size="13" fill="#0F2942">[GO:MF] metallopeptidase activity</text>
+<rect x="1520" y="432.5" width="91.1" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="449.5" font-size="12" fill="#0F2942">FDR=1.40e-01 (k=3)</text>
+<text x="1508" y="502.9" text-anchor="end" font-size="13" fill="#0F2942">[GO:MF] bHLH transcription factor binding</text>
+<rect x="1520" y="485.9" width="94.2" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="502.9" font-size="12" fill="#0F2942">FDR=1.31e-01 (k=2)</text>
+<text x="1508" y="556.3" text-anchor="end" font-size="13" fill="#0F2942">[GO:MF] DNA-binding transcription facto...</text>
+<rect x="1520" y="539.3" width="94.2" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="556.3" font-size="12" fill="#0F2942">FDR=1.31e-01 (k=5)</text>
+<text x="1508" y="609.8" text-anchor="end" font-size="13" fill="#0F2942">[GO:MF] metalloendopeptidase activity</text>
+<rect x="1520" y="592.8" width="94.2" height="26" rx="4" fill="#D97706"/>
+<text x="1668.7" y="609.8" font-size="12" fill="#0F2942">FDR=1.31e-01 (k=3)</text>
+<text x="1508" y="663.2" text-anchor="end" font-size="13" fill="#0F2942">[KEGG] Th17 cell differentiation</text>
+<rect x="1520" y="646.2" width="276.6" height="26" rx="4" fill="#0D9488"/>
+<text x="1804.6" y="663.2" font-size="12" fill="#0F2942">FDR=2.54e-03 (k=5)</text>
+<text x="1508" y="716.7" text-anchor="end" font-size="13" fill="#0F2942">[KEGG] C-type lectin receptor signalin...</text>
+<rect x="1520" y="699.7" width="306.0" height="26" rx="4" fill="#0D9488"/>
+<text x="1834.0" y="716.7" font-size="12" fill="#0F2942">FDR=1.35e-03 (k=5)</text>
+<text x="1508" y="770.1" text-anchor="end" font-size="13" fill="#0F2942">[KEGG] Coronavirus disease - COVID-19</text>
+<rect x="1520" y="753.1" width="306.0" height="26" rx="4" fill="#0D9488"/>
+<text x="1834.0" y="770.1" font-size="12" fill="#0F2942">FDR=1.35e-03 (k=6)</text>
+<text x="1508" y="823.5" text-anchor="end" font-size="13" fill="#0F2942">[KEGG] Antifolate resistance</text>
+<rect x="1520" y="806.5" width="482.1" height="26" rx="4" fill="#0D9488"/>
+<text x="2010.1" y="823.5" font-size="12" fill="#0F2942">FDR=3.00e-05 (k=4)</text>
+<text x="1508" y="877.0" text-anchor="end" font-size="13" fill="#0F2942">[GO:BP] external encapsulating structur...</text>
+<rect x="1520" y="860.0" width="369.6" height="26" rx="4" fill="#0D9488"/>
+<text x="1897.6" y="877.0" font-size="12" fill="#0F2942">FDR=3.41e-04 (k=8)</text>
+<text x="1508" y="930.4" text-anchor="end" font-size="13" fill="#0F2942">[GO:BP] extracellular structure organiz...</text>
+<rect x="1520" y="913.4" width="369.6" height="26" rx="4" fill="#0D9488"/>
+<text x="1897.6" y="930.4" font-size="12" fill="#0F2942">FDR=3.41e-04 (k=8)</text>
+<text x="1508" y="983.8" text-anchor="end" font-size="13" fill="#0F2942">[GO:BP] extracellular matrix organization</text>
+<rect x="1520" y="966.8" width="369.6" height="26" rx="4" fill="#0D9488"/>
+<text x="1897.6" y="983.8" font-size="12" fill="#0F2942">FDR=3.41e-04 (k=8)</text>
+<text x="1508" y="1037.3" text-anchor="end" font-size="13" fill="#0F2942">[GO:BP] vascular endothelial growth fac...</text>
+<rect x="1520" y="1020.3" width="369.6" height="26" rx="4" fill="#0D9488"/>
+<text x="1897.6" y="1037.3" font-size="12" fill="#0F2942">FDR=3.41e-04 (k=5)</text>
+<line x1="1658.7" y1="205" x2="1658.7" y2="1060" stroke="#DC2626" stroke-width="2" stroke-dasharray="6,4"/>
+<text x="1658.7" y="193" text-anchor="middle" font-size="14" font-weight="700" fill="#DC2626">FDR = 0.05</text>
+</svg>

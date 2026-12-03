@@ -1,0 +1,10 @@
+receptor = TNF_2AZ5.pdbqt
+center_x = -19.410
+center_y = 74.651
+center_z = 33.850
+size_x = 22.500
+size_y = 22.500
+size_z = 22.500
+npts = 60 60 60
+spacing = 0.375
+reference_pocket = TNF_2AZ5_307.pdb

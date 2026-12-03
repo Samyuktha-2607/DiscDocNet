@@ -1,0 +1,10 @@
+receptor = IL1B_8C3U.pdbqt
+center_x = -18.083
+center_y = -5.039
+center_z = -41.894
+size_x = 22.500
+size_y = 22.500
+size_z = 22.500
+npts = 60 60 60
+spacing = 0.375
+reference_pocket = IL1B_8C3U_T9C.pdb

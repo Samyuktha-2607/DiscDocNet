@@ -1,0 +1,29 @@
+# Python / Backend
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.sqlite
+*.db
+backend/discdocknet.db
+.pytest_cache/
+
+# Frontend / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+
+# Preserved user uploads (runtime)
+datasets/uploads/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example

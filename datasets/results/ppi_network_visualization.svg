@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1450" viewBox="0 0 2400 1450" font-family="Segoe UI, Arial, sans-serif">
+<rect width="2400" height="1450" fill="#F8FAFC"/>
+<text x="60" y="62" font-size="34" font-weight="700" fill="#0F2942">DiscDockNet: STRING v12 IVDD Protein–Protein Interaction Network &amp; Hub Gene Ranking</text>
+<text x="60" y="98" font-size="19" fill="#475569">14 human IVDD targets (Homo sapiens, NCBI:9606) | 69 STRING interactions (score ≥ 0.405): 34 with experimental evidence (escore &gt; 0), 35 database/co-expression/text-mining only</text>
+<rect x="50" y="130" width="1380" height="1260" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="80" y="172" font-size="24" font-weight="700" fill="#0F2942">A. STRING PPI Topology (Edge Width ∝ Combined Score, Node Size ∝ Degree)</text>
+<rect x="1460" y="130" width="890" height="1260" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<text x="1490" y="172" font-size="24" font-weight="700" fill="#0F2942">B. Consensus Hub Gene &amp; cytoHubba MCC Ranking</text>
+<line x1="656.0" y1="564.7" x2="954.4" y2="525.5" stroke="#0D9488" stroke-width="1.23" stroke-opacity="0.63"/>
+<line x1="747.1" y1="304.6" x2="516.1" y2="744.5" stroke="#94A3B8" stroke-width="1.59" stroke-opacity="0.46" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="373.0" y2="1125.4" stroke="#94A3B8" stroke-width="1.67" stroke-opacity="0.46" stroke-dasharray="7,5"/>
+<line x1="977.3" y1="764.8" x2="516.1" y2="744.5" stroke="#94A3B8" stroke-width="1.79" stroke-opacity="0.47" stroke-dasharray="7,5"/>
+<line x1="977.3" y1="764.8" x2="415.4" y2="578.2" stroke="#94A3B8" stroke-width="1.82" stroke-opacity="0.47" stroke-dasharray="7,5"/>
+<line x1="954.4" y1="525.5" x2="739.6" y2="768.7" stroke="#94A3B8" stroke-width="1.84" stroke-opacity="0.47" stroke-dasharray="7,5"/>
+<line x1="1182.5" y1="1088.4" x2="739.6" y2="768.7" stroke="#0D9488" stroke-width="1.85" stroke-opacity="0.68"/>
+<line x1="656.0" y1="564.7" x2="977.3" y2="764.8" stroke="#0D9488" stroke-width="1.88" stroke-opacity="0.68"/>
+<line x1="237.2" y1="892.0" x2="373.0" y2="1125.4" stroke="#0D9488" stroke-width="1.90" stroke-opacity="0.68"/>
+<line x1="954.4" y1="525.5" x2="415.4" y2="578.2" stroke="#94A3B8" stroke-width="1.91" stroke-opacity="0.47" stroke-dasharray="7,5"/>
+<line x1="1118.6" y1="587.2" x2="516.1" y2="744.5" stroke="#94A3B8" stroke-width="1.93" stroke-opacity="0.47" stroke-dasharray="7,5"/>
+<line x1="1182.5" y1="1088.4" x2="677.0" y2="944.7" stroke="#94A3B8" stroke-width="2.00" stroke-opacity="0.48" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="1232.8" y2="833.0" stroke="#0D9488" stroke-width="2.12" stroke-opacity="0.69"/>
+<line x1="954.4" y1="525.5" x2="677.0" y2="944.7" stroke="#94A3B8" stroke-width="2.17" stroke-opacity="0.48" stroke-dasharray="7,5"/>
+<line x1="237.2" y1="892.0" x2="516.1" y2="744.5" stroke="#94A3B8" stroke-width="2.26" stroke-opacity="0.49" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="1118.6" y2="587.2" stroke="#0D9488" stroke-width="2.35" stroke-opacity="0.71"/>
+<line x1="747.1" y1="304.6" x2="677.0" y2="944.7" stroke="#94A3B8" stroke-width="2.44" stroke-opacity="0.50" stroke-dasharray="7,5"/>
+<line x1="747.1" y1="304.6" x2="739.6" y2="768.7" stroke="#94A3B8" stroke-width="2.45" stroke-opacity="0.50" stroke-dasharray="7,5"/>
+<line x1="747.1" y1="304.6" x2="807.7" y2="959.7" stroke="#0D9488" stroke-width="2.47" stroke-opacity="0.72"/>
+<line x1="415.4" y1="578.2" x2="237.2" y2="892.0" stroke="#94A3B8" stroke-width="2.60" stroke-opacity="0.50" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="237.2" y2="892.0" stroke="#0D9488" stroke-width="2.64" stroke-opacity="0.73"/>
+<line x1="747.1" y1="304.6" x2="415.4" y2="578.2" stroke="#0D9488" stroke-width="2.66" stroke-opacity="0.73"/>
+<line x1="1232.8" y1="833.0" x2="677.0" y2="944.7" stroke="#94A3B8" stroke-width="2.67" stroke-opacity="0.51" stroke-dasharray="7,5"/>
+<line x1="954.4" y1="525.5" x2="516.1" y2="744.5" stroke="#0D9488" stroke-width="2.88" stroke-opacity="0.75"/>
+<line x1="747.1" y1="304.6" x2="1118.6" y2="587.2" stroke="#94A3B8" stroke-width="2.89" stroke-opacity="0.52" stroke-dasharray="7,5"/>
+<line x1="1232.8" y1="833.0" x2="739.6" y2="768.7" stroke="#0D9488" stroke-width="2.91" stroke-opacity="0.75"/>
+<line x1="1118.6" y1="587.2" x2="739.6" y2="768.7" stroke="#94A3B8" stroke-width="2.99" stroke-opacity="0.52" stroke-dasharray="7,5"/>
+<line x1="807.7" y1="959.7" x2="1182.5" y2="1088.4" stroke="#94A3B8" stroke-width="3.00" stroke-opacity="0.52" stroke-dasharray="7,5"/>
+<line x1="677.0" y1="944.7" x2="1118.6" y2="587.2" stroke="#94A3B8" stroke-width="3.07" stroke-opacity="0.53" stroke-dasharray="7,5"/>
+<line x1="954.4" y1="525.5" x2="807.7" y2="959.7" stroke="#94A3B8" stroke-width="3.16" stroke-opacity="0.53" stroke-dasharray="7,5"/>
+<line x1="954.4" y1="525.5" x2="1232.8" y2="833.0" stroke="#0D9488" stroke-width="3.17" stroke-opacity="0.77"/>
+<line x1="373.0" y1="1125.4" x2="516.1" y2="744.5" stroke="#0D9488" stroke-width="3.28" stroke-opacity="0.77"/>
+<line x1="677.0" y1="944.7" x2="373.0" y2="1125.4" stroke="#94A3B8" stroke-width="3.35" stroke-opacity="0.54" stroke-dasharray="7,5"/>
+<line x1="977.3" y1="764.8" x2="739.6" y2="768.7" stroke="#94A3B8" stroke-width="3.36" stroke-opacity="0.54" stroke-dasharray="7,5"/>
+<line x1="1182.5" y1="1088.4" x2="1118.6" y2="587.2" stroke="#94A3B8" stroke-width="3.39" stroke-opacity="0.54" stroke-dasharray="7,5"/>
+<line x1="977.3" y1="764.8" x2="677.0" y2="944.7" stroke="#94A3B8" stroke-width="3.49" stroke-opacity="0.55" stroke-dasharray="7,5"/>
+<line x1="954.4" y1="525.5" x2="977.3" y2="764.8" stroke="#94A3B8" stroke-width="3.51" stroke-opacity="0.55" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="677.0" y2="944.7" stroke="#0D9488" stroke-width="3.52" stroke-opacity="0.79"/>
+<line x1="739.6" y1="768.7" x2="516.1" y2="744.5" stroke="#94A3B8" stroke-width="3.54" stroke-opacity="0.55" stroke-dasharray="7,5"/>
+<line x1="807.7" y1="959.7" x2="1232.8" y2="833.0" stroke="#94A3B8" stroke-width="3.71" stroke-opacity="0.56" stroke-dasharray="7,5"/>
+<line x1="677.0" y1="944.7" x2="516.1" y2="744.5" stroke="#94A3B8" stroke-width="3.72" stroke-opacity="0.56" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="739.6" y2="768.7" stroke="#0D9488" stroke-width="3.78" stroke-opacity="0.81"/>
+<line x1="656.0" y1="564.7" x2="807.7" y2="959.7" stroke="#0D9488" stroke-width="3.81" stroke-opacity="0.81"/>
+<line x1="415.4" y1="578.2" x2="373.0" y2="1125.4" stroke="#0D9488" stroke-width="3.83" stroke-opacity="0.81"/>
+<line x1="807.7" y1="959.7" x2="1118.6" y2="587.2" stroke="#94A3B8" stroke-width="3.93" stroke-opacity="0.57" stroke-dasharray="7,5"/>
+<line x1="1232.8" y1="833.0" x2="1182.5" y2="1088.4" stroke="#0D9488" stroke-width="3.98" stroke-opacity="0.82"/>
+<line x1="237.2" y1="892.0" x2="677.0" y2="944.7" stroke="#94A3B8" stroke-width="4.20" stroke-opacity="0.58" stroke-dasharray="7,5"/>
+<line x1="977.3" y1="764.8" x2="807.7" y2="959.7" stroke="#0D9488" stroke-width="4.22" stroke-opacity="0.84"/>
+<line x1="237.2" y1="892.0" x2="739.6" y2="768.7" stroke="#94A3B8" stroke-width="4.22" stroke-opacity="0.58" stroke-dasharray="7,5"/>
+<line x1="807.7" y1="959.7" x2="373.0" y2="1125.4" stroke="#94A3B8" stroke-width="4.23" stroke-opacity="0.58" stroke-dasharray="7,5"/>
+<line x1="807.7" y1="959.7" x2="516.1" y2="744.5" stroke="#0D9488" stroke-width="4.32" stroke-opacity="0.85"/>
+<line x1="954.4" y1="525.5" x2="1118.6" y2="587.2" stroke="#94A3B8" stroke-width="4.34" stroke-opacity="0.58" stroke-dasharray="7,5"/>
+<line x1="747.1" y1="304.6" x2="977.3" y2="764.8" stroke="#0D9488" stroke-width="4.36" stroke-opacity="0.85"/>
+<line x1="977.3" y1="764.8" x2="1232.8" y2="833.0" stroke="#94A3B8" stroke-width="4.57" stroke-opacity="0.60" stroke-dasharray="7,5"/>
+<line x1="656.0" y1="564.7" x2="415.4" y2="578.2" stroke="#0D9488" stroke-width="4.68" stroke-opacity="0.87"/>
+<line x1="977.3" y1="764.8" x2="1182.5" y2="1088.4" stroke="#0D9488" stroke-width="4.69" stroke-opacity="0.87"/>
+<line x1="656.0" y1="564.7" x2="516.1" y2="744.5" stroke="#0D9488" stroke-width="4.77" stroke-opacity="0.88"/>
+<line x1="977.3" y1="764.8" x2="1118.6" y2="587.2" stroke="#94A3B8" stroke-width="4.79" stroke-opacity="0.61" stroke-dasharray="7,5"/>
+<line x1="415.4" y1="578.2" x2="739.6" y2="768.7" stroke="#0D9488" stroke-width="4.79" stroke-opacity="0.88"/>
+<line x1="954.4" y1="525.5" x2="1182.5" y2="1088.4" stroke="#0D9488" stroke-width="4.92" stroke-opacity="0.89"/>
+<line x1="807.7" y1="959.7" x2="415.4" y2="578.2" stroke="#0D9488" stroke-width="4.97" stroke-opacity="0.89"/>
+<line x1="1232.8" y1="833.0" x2="1118.6" y2="587.2" stroke="#0D9488" stroke-width="5.06" stroke-opacity="0.90"/>
+<line x1="415.4" y1="578.2" x2="677.0" y2="944.7" stroke="#0D9488" stroke-width="5.07" stroke-opacity="0.90"/>
+<line x1="677.0" y1="944.7" x2="739.6" y2="768.7" stroke="#0D9488" stroke-width="5.07" stroke-opacity="0.90"/>
+<line x1="807.7" y1="959.7" x2="237.2" y2="892.0" stroke="#0D9488" stroke-width="5.08" stroke-opacity="0.90"/>
+<line x1="807.7" y1="959.7" x2="677.0" y2="944.7" stroke="#0D9488" stroke-width="5.08" stroke-opacity="0.90"/>
+<line x1="807.7" y1="959.7" x2="739.6" y2="768.7" stroke="#94A3B8" stroke-width="5.08" stroke-opacity="0.62" stroke-dasharray="7,5"/>
+<line x1="415.4" y1="578.2" x2="516.1" y2="744.5" stroke="#0D9488" stroke-width="5.09" stroke-opacity="0.90"/>
+<line x1="739.6" y1="768.7" x2="373.0" y2="1125.4" stroke="#0D9488" stroke-width="5.09" stroke-opacity="0.90"/>
+<circle cx="1118.6" cy="587.2" r="48.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="1118.6" y="592.2" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">ACAN</text>
+<text x="1118.6" y="655.2" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #8 | k=10</text>
+<circle cx="1232.8" cy="833.0" r="44.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="1232.8" y="838.0" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">ADAMTS5</text>
+<text x="1232.8" y="897.0" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #10 | k=8</text>
+<circle cx="1182.5" cy="1088.4" r="42.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="1182.5" y="1093.4" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">COL2A1</text>
+<text x="1182.5" y="1150.4" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #11 | k=7</text>
+<circle cx="516.1" cy="744.5" r="50.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="516.1" y="749.5" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">HIF1A</text>
+<text x="516.1" y="814.5" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #6 | k=11</text>
+<circle cx="373.0" cy="1125.4" r="42.0" fill="#0F2942" stroke="#2DD4BF" stroke-width="5"/>
+<circle cx="373.0" cy="1125.4" r="49.0" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="373.0" y="1130.4" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">IKBKB</text>
+<text x="373.0" y="1187.4" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #12 | k=7</text>
+<circle cx="807.7" cy="959.7" r="54.0" fill="#B45309" stroke="#F59E0B" stroke-width="5"/>
+<circle cx="807.7" cy="959.7" r="61.0" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="807.7" y="964.7" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">IL1B</text>
+<text x="807.7" y="1033.7" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #1 | k=13</text>
+<circle cx="677.0" cy="944.7" r="54.0" fill="#B45309" stroke="#F59E0B" stroke-width="3"/>
+<text x="677.0" y="949.7" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">IL6</text>
+<text x="677.0" y="1018.7" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #2 | k=13</text>
+<circle cx="977.3" cy="764.8" r="50.0" fill="#B45309" stroke="#F59E0B" stroke-width="5"/>
+<circle cx="977.3" cy="764.8" r="57.0" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="977.3" y="769.8" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">MMP13</text>
+<text x="977.3" y="834.8" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #5 | k=11</text>
+<circle cx="747.1" cy="304.6" r="42.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="747.1" y="309.6" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">MMP7</text>
+<text x="747.1" y="366.6" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #14 | k=7</text>
+<circle cx="237.2" cy="892.0" r="42.0" fill="#0F2942" stroke="#2DD4BF" stroke-width="5"/>
+<circle cx="237.2" cy="892.0" r="49.0" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="237.2" y="897.0" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">NLRP3</text>
+<text x="237.2" y="954.0" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #13 | k=7</text>
+<circle cx="656.0" cy="564.7" r="50.0" fill="#B45309" stroke="#F59E0B" stroke-width="5"/>
+<circle cx="656.0" cy="564.7" r="57.0" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-dasharray="5,3"/>
+<text x="656.0" y="569.7" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">SIRT1</text>
+<text x="656.0" y="634.7" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #4 | k=11</text>
+<circle cx="954.4" cy="525.5" r="48.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="954.4" y="530.5" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">SOX9</text>
+<text x="954.4" y="593.5" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #7 | k=10</text>
+<circle cx="415.4" cy="578.2" r="48.0" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="415.4" y="583.2" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">STAT3</text>
+<text x="415.4" y="646.2" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #9 | k=10</text>
+<circle cx="739.6" cy="768.7" r="54.0" fill="#B45309" stroke="#F59E0B" stroke-width="3"/>
+<text x="739.6" y="773.7" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">TNF</text>
+<text x="739.6" y="842.7" text-anchor="middle" font-size="13" font-weight="600" fill="#475569">Rank #3 | k=13</text>
+<rect x="80" y="1261" width="1320" height="84" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<circle cx="115" cy="1303" r="14" fill="#B45309" stroke="#F59E0B" stroke-width="3"/>
+<text x="140" y="1309" font-size="16" font-weight="600" fill="#0F2942">Top 5 Consensus Hub Gene</text>
+<circle cx="385" cy="1303" r="14" fill="#0F2942" stroke="#93C5FD" stroke-width="3"/>
+<text x="410" y="1309" font-size="16" font-weight="600" fill="#0F2942">IVDD Target Node (Ranks 6–14)</text>
+<circle cx="675" cy="1303" r="16" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-dasharray="5,3"/>
+<text x="700" y="1309" font-size="16" font-weight="600" fill="#0F2942">Docking-Validated Target (5)</text>
+<line x1="940" y1="1303" x2="995" y2="1303" stroke="#0D9488" stroke-width="4"/>
+<text x="1005" y="1309" font-size="16" font-weight="600" fill="#0F2942">Experimental (escore &gt; 0; n=34)</text>
+<line x1="940" y1="1329" x2="995" y2="1329" stroke="#94A3B8" stroke-width="3" stroke-dasharray="7,5"/>
+<text x="1005" y="1335" font-size="15" fill="#475569">Predicted / Text-mining only (escore = 0; n=35)</text>
+<text x="1490" y="249" font-size="17" font-weight="700" fill="#0F2942"># 1 IL1B</text>
+<rect x="1650" y="231" width="420.0" height="24" rx="5" fill="#B45309"/>
+<text x="2080.0" y="249" font-size="15" font-weight="600" fill="#0F2942">MCC=26,640 | k=13 | BC=0.055</text>
+<text x="1650" y="271" font-size="13" fill="#475569">CC=1.000 | Cluster=0.718 | MeanRank=1.00 | ExpEdges=7</text>
+<text x="1490" y="315" font-size="17" font-weight="700" fill="#0F2942"># 2 IL6</text>
+<rect x="1650" y="297" width="420.0" height="24" rx="5" fill="#B45309"/>
+<text x="2080.0" y="315" font-size="15" font-weight="600" fill="#0F2942">MCC=26,640 | k=13 | BC=0.055</text>
+<text x="1650" y="337" font-size="13" fill="#475569">CC=1.000 | Cluster=0.718 | MeanRank=1.00 | ExpEdges=4</text>
+<text x="1490" y="381" font-size="17" font-weight="700" fill="#0F2942"># 3 TNF</text>
+<rect x="1650" y="363" width="420.0" height="24" rx="5" fill="#B45309"/>
+<text x="2080.0" y="381" font-size="15" font-weight="600" fill="#0F2942">MCC=26,640 | k=13 | BC=0.055</text>
+<text x="1650" y="403" font-size="13" fill="#475569">CC=1.000 | Cluster=0.718 | MeanRank=1.00 | ExpEdges=6</text>
+<text x="1490" y="447" font-size="17" font-weight="700" fill="#0F2942"># 4 SIRT1</text>
+<rect x="1650" y="429" width="317.8" height="24" rx="5" fill="#B45309"/>
+<text x="1977.8" y="447" font-size="15" font-weight="600" fill="#0F2942">MCC=20,160 | k=11 | BC=0.026</text>
+<text x="1650" y="469" font-size="13" fill="#475569">CC=0.867 | Cluster=0.800 | MeanRank=4.25 | ExpEdges=10</text>
+<text x="1490" y="513" font-size="17" font-weight="700" fill="#0F2942"># 5 MMP13</text>
+<rect x="1650" y="495" width="340.5" height="24" rx="5" fill="#B45309"/>
+<text x="2000.5" y="513" font-size="15" font-weight="600" fill="#0F2942">MCC=21,600 | k=11 | BC=0.021</text>
+<text x="1650" y="535" font-size="13" fill="#475569">CC=0.867 | Cluster=0.818 | MeanRank=4.50 | ExpEdges=4</text>
+<text x="1490" y="579" font-size="17" font-weight="700" fill="#0F2942"># 6 HIF1A</text>
+<rect x="1650" y="561" width="261.1" height="24" rx="5" fill="#0D9488"/>
+<text x="1921.1" y="579" font-size="15" font-weight="600" fill="#0F2942">MCC=16,560 | k=11 | BC=0.024</text>
+<text x="1650" y="601" font-size="13" fill="#475569">CC=0.867 | Cluster=0.800 | MeanRank=5.00 | ExpEdges=5</text>
+<text x="1490" y="645" font-size="17" font-weight="700" fill="#0F2942"># 7 SOX9</text>
+<rect x="1650" y="627" width="317.8" height="24" rx="5" fill="#0D9488"/>
+<text x="1977.8" y="645" font-size="15" font-weight="600" fill="#0F2942">MCC=20,160 | k=10 | BC=0.012</text>
+<text x="1650" y="667" font-size="13" fill="#475569">CC=0.812 | Cluster=0.867 | MeanRank=7.00 | ExpEdges=4</text>
+<text x="1490" y="711" font-size="17" font-weight="700" fill="#0F2942"># 8 ACAN</text>
+<rect x="1650" y="693" width="249.7" height="24" rx="5" fill="#0D9488"/>
+<text x="1909.7" y="711" font-size="15" font-weight="600" fill="#0F2942">MCC=15,840 | k=10 | BC=0.015</text>
+<text x="1650" y="733" font-size="13" fill="#475569">CC=0.812 | Cluster=0.844 | MeanRank=7.50 | ExpEdges=2</text>
+<text x="1490" y="777" font-size="17" font-weight="700" fill="#0F2942"># 9 STAT3</text>
+<rect x="1650" y="759" width="170.3" height="24" rx="5" fill="#0D9488"/>
+<text x="1830.3" y="777" font-size="15" font-weight="600" fill="#0F2942">MCC=10,800 | k=10 | BC=0.017</text>
+<text x="1650" y="799" font-size="13" fill="#475569">CC=0.812 | Cluster=0.822 | MeanRank=7.50 | ExpEdges=7</text>
+<text x="1490" y="843" font-size="17" font-weight="700" fill="#0F2942">#10 ADAMTS5</text>
+<rect x="1650" y="825" width="158.9" height="24" rx="5" fill="#0D9488"/>
+<text x="1818.9" y="843" font-size="15" font-weight="600" fill="#0F2942">MCC=10,080 | k=8 | BC=0.002</text>
+<text x="1650" y="865" font-size="13" fill="#475569">CC=0.722 | Cluster=0.964 | MeanRank=10.00 | ExpEdges=5</text>
+<text x="1490" y="909" font-size="17" font-weight="700" fill="#0F2942">#11 COL2A1</text>
+<rect x="1650" y="891" width="79.5" height="24" rx="5" fill="#0D9488"/>
+<text x="1739.5" y="909" font-size="15" font-weight="600" fill="#0F2942">MCC=5,040 | k=7 | BC=0.000</text>
+<text x="1650" y="931" font-size="13" fill="#475569">CC=0.684 | Cluster=1.000 | MeanRank=11.25 | ExpEdges=4</text>
+<text x="1490" y="975" font-size="17" font-weight="700" fill="#0F2942">#12 IKBKB</text>
+<rect x="1650" y="957" width="79.5" height="24" rx="5" fill="#0D9488"/>
+<text x="1739.5" y="975" font-size="15" font-weight="600" fill="#0F2942">MCC=5,040 | k=7 | BC=0.000</text>
+<text x="1650" y="997" font-size="13" fill="#475569">CC=0.684 | Cluster=1.000 | MeanRank=11.25 | ExpEdges=4</text>
+<text x="1490" y="1041" font-size="17" font-weight="700" fill="#0F2942">#13 NLRP3</text>
+<rect x="1650" y="1023" width="79.5" height="24" rx="5" fill="#0D9488"/>
+<text x="1739.5" y="1041" font-size="15" font-weight="600" fill="#0F2942">MCC=5,040 | k=7 | BC=0.000</text>
+<text x="1650" y="1063" font-size="13" fill="#475569">CC=0.684 | Cluster=1.000 | MeanRank=11.25 | ExpEdges=3</text>
+<text x="1490" y="1107" font-size="17" font-weight="700" fill="#0F2942">#14 MMP7</text>
+<rect x="1650" y="1089" width="22.7" height="24" rx="5" fill="#0D9488"/>
+<text x="1682.7" y="1107" font-size="15" font-weight="600" fill="#0F2942">MCC=1,440 | k=7 | BC=0.002</text>
+<text x="1650" y="1129" font-size="13" fill="#475569">CC=0.684 | Cluster=0.952 | MeanRank=11.75 | ExpEdges=3</text>
+<rect x="1490" y="1170" width="830" height="190" rx="10" fill="#F1F5F9" stroke="#CBD5E1"/>
+<text x="1515" y="1205" font-size="19" font-weight="700" fill="#0F2942">Network Summary Metrics (STRING v12, Species 9606)</text>
+<text x="1515" y="1240" font-size="16" fill="#475569">• Nodes: 14 | Undirected Edges: 69 | Self-loops: 0 | Connected Components: 1</text>
+<text x="1515" y="1270" font-size="16" fill="#475569">• Network Density: 0.7582 | Avg. Degree: 9.857 | Avg. Clustering: 0.8587 | Diameter: 2</text>
+<text x="1515" y="1300" font-size="16" fill="#475569">• Evidence Channels: 34 Experimental, 13 Database, 43 Co-expression, 69 Text-mining</text>
+<text x="1515" y="1330" font-size="15" font-style="italic" fill="#92400E">Caveat: High density reflects curated IVDD targets; text-mining contributes to all 69 edges.</text>
+</svg>

@@ -1,0 +1,18 @@
+npts 60 88 64
+gridfld STAT3_6NJS.maps.fld
+spacing 0.375
+receptor_types A C HD N NA OA SA
+ligand_types A C F HD N OA P
+receptor STAT3_6NJS.pdbqt
+gridcenter 13.028 55.637 0.250
+smooth 0.5
+map STAT3_6NJS.A.map
+map STAT3_6NJS.C.map
+map STAT3_6NJS.F.map
+map STAT3_6NJS.HD.map
+map STAT3_6NJS.N.map
+map STAT3_6NJS.OA.map
+map STAT3_6NJS.P.map
+elecmap STAT3_6NJS.e.map
+dsolvmap STAT3_6NJS.d.map
+dielectric -0.1465

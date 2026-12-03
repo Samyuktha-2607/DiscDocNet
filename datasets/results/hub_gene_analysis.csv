@@ -1,0 +1,71 @@
+gene_symbol,protein_name,ranking,centrality_score,algorithm,degree,betweenness,closeness,mcc_score
+IL1B,Interleukin-1 beta,1,14.0,Consensus,13,0.054655,1.0,26640
+IL6,Interleukin-6,2,14.0,Consensus,13,0.054655,1.0,26640
+TNF,Tumor necrosis factor (TNF-alpha),3,14.0,Consensus,13,0.054655,1.0,26640
+SIRT1,NAD-dependent protein deacetylase sirtuin-1,4,10.75,Consensus,11,0.025656,0.866667,20160
+MMP13,Collagenase 3 (Matrix metalloproteinase-13),5,10.5,Consensus,11,0.020894,0.866667,21600
+HIF1A,Hypoxia-inducible factor 1-alpha,6,10.0,Consensus,11,0.024069,0.866667,16560
+SOX9,Transcription factor SOX-9,7,8.0,Consensus,10,0.012103,0.8125,20160
+ACAN,Aggrecan core protein,8,7.5,Consensus,10,0.014591,0.8125,15840
+STAT3,Signal transducer and activator of transcription 3,9,7.5,Consensus,10,0.017338,0.8125,10800
+ADAMTS5,A disintegrin and metalloproteinase with thrombospondin motifs 5,10,5.0,Consensus,8,0.001832,0.722222,10080
+COL2A1,Collagen alpha-1(II) chain,11,3.75,Consensus,7,0.0,0.684211,5040
+IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta (IKKβ),12,3.75,Consensus,7,0.0,0.684211,5040
+NLRP3,"NACHT, LRR and PYD domains-containing protein 3",13,3.75,Consensus,7,0.0,0.684211,5040
+MMP7,Matrilysin (Matrix metalloproteinase-7),14,3.25,Consensus,7,0.001603,0.684211,1440
+IL1B,Interleukin-1 beta,1,26640,MCC,13,0.054655,1.0,26640
+IL6,Interleukin-6,1,26640,MCC,13,0.054655,1.0,26640
+TNF,Tumor necrosis factor (TNF-alpha),1,26640,MCC,13,0.054655,1.0,26640
+MMP13,Collagenase 3 (Matrix metalloproteinase-13),4,21600,MCC,11,0.020894,0.866667,21600
+SIRT1,NAD-dependent protein deacetylase sirtuin-1,5,20160,MCC,11,0.025656,0.866667,20160
+SOX9,Transcription factor SOX-9,5,20160,MCC,10,0.012103,0.8125,20160
+HIF1A,Hypoxia-inducible factor 1-alpha,7,16560,MCC,11,0.024069,0.866667,16560
+ACAN,Aggrecan core protein,8,15840,MCC,10,0.014591,0.8125,15840
+STAT3,Signal transducer and activator of transcription 3,9,10800,MCC,10,0.017338,0.8125,10800
+ADAMTS5,A disintegrin and metalloproteinase with thrombospondin motifs 5,10,10080,MCC,8,0.001832,0.722222,10080
+COL2A1,Collagen alpha-1(II) chain,11,5040,MCC,7,0.0,0.684211,5040
+IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta (IKKβ),11,5040,MCC,7,0.0,0.684211,5040
+NLRP3,"NACHT, LRR and PYD domains-containing protein 3",11,5040,MCC,7,0.0,0.684211,5040
+MMP7,Matrilysin (Matrix metalloproteinase-7),14,1440,MCC,7,0.001603,0.684211,1440
+IL1B,Interleukin-1 beta,1,13,Degree,13,0.054655,1.0,26640
+IL6,Interleukin-6,1,13,Degree,13,0.054655,1.0,26640
+TNF,Tumor necrosis factor (TNF-alpha),1,13,Degree,13,0.054655,1.0,26640
+MMP13,Collagenase 3 (Matrix metalloproteinase-13),4,11,Degree,11,0.020894,0.866667,21600
+SIRT1,NAD-dependent protein deacetylase sirtuin-1,4,11,Degree,11,0.025656,0.866667,20160
+HIF1A,Hypoxia-inducible factor 1-alpha,4,11,Degree,11,0.024069,0.866667,16560
+SOX9,Transcription factor SOX-9,7,10,Degree,10,0.012103,0.8125,20160
+ACAN,Aggrecan core protein,7,10,Degree,10,0.014591,0.8125,15840
+STAT3,Signal transducer and activator of transcription 3,7,10,Degree,10,0.017338,0.8125,10800
+ADAMTS5,A disintegrin and metalloproteinase with thrombospondin motifs 5,10,8,Degree,8,0.001832,0.722222,10080
+COL2A1,Collagen alpha-1(II) chain,11,7,Degree,7,0.0,0.684211,5040
+IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta (IKKβ),11,7,Degree,7,0.0,0.684211,5040
+NLRP3,"NACHT, LRR and PYD domains-containing protein 3",11,7,Degree,7,0.0,0.684211,5040
+MMP7,Matrilysin (Matrix metalloproteinase-7),11,7,Degree,7,0.001603,0.684211,1440
+IL1B,Interleukin-1 beta,1,0.054655,Betweenness,13,0.054655,1.0,26640
+IL6,Interleukin-6,1,0.054655,Betweenness,13,0.054655,1.0,26640
+TNF,Tumor necrosis factor (TNF-alpha),1,0.054655,Betweenness,13,0.054655,1.0,26640
+SIRT1,NAD-dependent protein deacetylase sirtuin-1,4,0.025656,Betweenness,11,0.025656,0.866667,20160
+HIF1A,Hypoxia-inducible factor 1-alpha,5,0.024069,Betweenness,11,0.024069,0.866667,16560
+MMP13,Collagenase 3 (Matrix metalloproteinase-13),6,0.020894,Betweenness,11,0.020894,0.866667,21600
+STAT3,Signal transducer and activator of transcription 3,7,0.017338,Betweenness,10,0.017338,0.8125,10800
+ACAN,Aggrecan core protein,8,0.014591,Betweenness,10,0.014591,0.8125,15840
+SOX9,Transcription factor SOX-9,9,0.012103,Betweenness,10,0.012103,0.8125,20160
+ADAMTS5,A disintegrin and metalloproteinase with thrombospondin motifs 5,10,0.001832,Betweenness,8,0.001832,0.722222,10080
+MMP7,Matrilysin (Matrix metalloproteinase-7),11,0.001603,Betweenness,7,0.001603,0.684211,1440
+COL2A1,Collagen alpha-1(II) chain,12,0.0,Betweenness,7,0.0,0.684211,5040
+IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta (IKKβ),12,0.0,Betweenness,7,0.0,0.684211,5040
+NLRP3,"NACHT, LRR and PYD domains-containing protein 3",12,0.0,Betweenness,7,0.0,0.684211,5040
+IL1B,Interleukin-1 beta,1,1.0,Closeness,13,0.054655,1.0,26640
+IL6,Interleukin-6,1,1.0,Closeness,13,0.054655,1.0,26640
+TNF,Tumor necrosis factor (TNF-alpha),1,1.0,Closeness,13,0.054655,1.0,26640
+MMP13,Collagenase 3 (Matrix metalloproteinase-13),4,0.866667,Closeness,11,0.020894,0.866667,21600
+SIRT1,NAD-dependent protein deacetylase sirtuin-1,4,0.866667,Closeness,11,0.025656,0.866667,20160
+HIF1A,Hypoxia-inducible factor 1-alpha,4,0.866667,Closeness,11,0.024069,0.866667,16560
+SOX9,Transcription factor SOX-9,7,0.8125,Closeness,10,0.012103,0.8125,20160
+ACAN,Aggrecan core protein,7,0.8125,Closeness,10,0.014591,0.8125,15840
+STAT3,Signal transducer and activator of transcription 3,7,0.8125,Closeness,10,0.017338,0.8125,10800
+ADAMTS5,A disintegrin and metalloproteinase with thrombospondin motifs 5,10,0.722222,Closeness,8,0.001832,0.722222,10080
+COL2A1,Collagen alpha-1(II) chain,11,0.684211,Closeness,7,0.0,0.684211,5040
+IKBKB,Inhibitor of nuclear factor kappa-B kinase subunit beta (IKKβ),11,0.684211,Closeness,7,0.0,0.684211,5040
+NLRP3,"NACHT, LRR and PYD domains-containing protein 3",11,0.684211,Closeness,7,0.0,0.684211,5040
+MMP7,Matrilysin (Matrix metalloproteinase-7),11,0.684211,Closeness,7,0.001603,0.684211,1440

@@ -1,0 +1,10 @@
+target_gene,pdb_id,reference_ligand,torsdof,redocking_performed,total_poses_generated,best_score_kcal_mol,best_score_ki,best_score_pose_rmsd_A,lowest_rmsd_among_all_poses_A,lowest_rmsd_pose_energy_kcal_mol,criterion_rmsd_le_2A,validation_status,notes
+ADAMTS5,6YJM,OU5,6,Yes,20,-9.64,85.48 nM,8.560,1.486,-9.57,FAIL,failed_rmsd_above_threshold,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=9, Best-pose contacts=10, Shared=2; Metal contacts crystal=['A:ZN501(N 2.06A)', 'A:ZN501(O 2.93A)'] vs docked=['A:ZN501(N 2.98A)']"
+MMP7,7WXX,Chain B (7-aa peptide),,No,0,,,,,,N/A,not_validated_by_redocking,"Co-crystallized inhibitor in 7WXX is a 7-residue synthetic peptide (Chain B), not a small-molecule ligand suitable for AutoDock4 small-molecule redocking."
+MMP13,2OW9,SP6,6,Yes,20,-12.91,342.14 pM,0.822,0.531,-12.64,PASS,validated_passed,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=8, Best-pose contacts=7, Shared=6"
+TNF,2AZ5,307,9,Yes,20,-7.73,2.15 uM,6.743,3.817,-6.43,FAIL,failed_rmsd_above_threshold,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=4, Best-pose contacts=2, Shared=0"
+IL1B,8C3U,T9C,8,Yes,20,-10.32,27.38 nM,0.697,0.536,-9.72,PASS,validated_passed,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=7, Best-pose contacts=8, Shared=6"
+IKBKB,4KIK,KSA,3,Yes,20,-12.36,877.57 pM,0.434,0.381,-12.29,PASS,validated_passed,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=6, Best-pose contacts=5, Shared=5"
+NLRP3,9HG4,A1IUG,6,Yes,20,-10.65,15.71 nM,0.481,0.473,-10.40,PASS,validated_passed,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=7, Best-pose contacts=7, Shared=7"
+SIRT1,4I5I,4I5,1,Yes,20,-10.60,16.99 nM,0.445,0.338,-10.60,PASS,validated_passed,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=4, Best-pose contacts=6, Shared=4"
+STAT3,6NJS,KQV,16,Yes,20,-7.70,2.27 uM,4.472,4.472,-7.70,FAIL,failed_rmsd_above_threshold,"AutoGrid4=True, AutoDock4=True; Crystal polar contacts=12, Best-pose contacts=13, Shared=7"

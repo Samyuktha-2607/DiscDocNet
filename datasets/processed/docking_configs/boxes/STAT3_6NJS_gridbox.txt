@@ -1,0 +1,10 @@
+receptor = STAT3_6NJS.pdbqt
+center_x = 13.028
+center_y = 55.637
+center_z = 0.250
+size_x = 22.500
+size_y = 33.000
+size_z = 24.000
+npts = 60 88 64
+spacing = 0.375
+reference_pocket = STAT3_6NJS_KQV.pdb

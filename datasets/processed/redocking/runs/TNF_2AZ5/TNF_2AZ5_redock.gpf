@@ -1,0 +1,17 @@
+npts 60 60 60
+gridfld TNF_2AZ5.maps.fld
+spacing 0.375
+receptor_types A C HD N NA OA SA
+ligand_types A C F N NA OA
+receptor TNF_2AZ5.pdbqt
+gridcenter -19.410 74.651 33.850
+smooth 0.5
+map TNF_2AZ5.A.map
+map TNF_2AZ5.C.map
+map TNF_2AZ5.F.map
+map TNF_2AZ5.N.map
+map TNF_2AZ5.NA.map
+map TNF_2AZ5.OA.map
+elecmap TNF_2AZ5.e.map
+dsolvmap TNF_2AZ5.d.map
+dielectric -0.1465

@@ -1,0 +1,151 @@
+{
+  "source_url": "https://string-db.org/api/tsv/network",
+  "species_ncbi": 9606,
+  "required_score": 400,
+  "queried_genes": [
+    "ADAMTS5",
+    "MMP7",
+    "MMP13",
+    "TNF",
+    "IL6",
+    "IL1B",
+    "IKBKB",
+    "NLRP3",
+    "HIF1A",
+    "SIRT1",
+    "SOX9",
+    "STAT3",
+    "COL2A1",
+    "ACAN"
+  ],
+  "edge_count": 69,
+  "retrieved_at_utc": "2026-12-02T17:31:38.153070+00:00",
+  "resolved_string_ids": [
+    {
+      "queryIndex": 0,
+      "queryItem": "ADAMTS5",
+      "stringId": "9606.ENSP00000284987",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "ADAMTS5",
+      "annotation": "A disintegrin and metalloproteinase with thrombospondin motifs 5; Metalloproteinase that plays an important role in connective tissue organization, development, inflammation, arthritis, and cell migration. ADAMTS5 is an extracellular matrix (ECM) degrading enzyme that show proteolytic activity toward the hyalectan group of chondroitin sulfate proteoglycans (CSPGs) including aggrecan, versican, brevican and neurocan. Cleavage within the hyalectans occurs at Glu-Xaa recognition motifs. Plays a role in embryonic development, including limb and cardiac morphogenesis, and skeletal muscle de [...] "
+    },
+    {
+      "queryIndex": 1,
+      "queryItem": "MMP7",
+      "stringId": "9606.ENSP00000260227",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "MMP7",
+      "annotation": "Matrilysin; Degrades casein, gelatins of types I, III, IV, and V, and fibronectin. Activates procollagenase."
+    },
+    {
+      "queryIndex": 2,
+      "queryItem": "MMP13",
+      "stringId": "9606.ENSP00000260302",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "MMP13",
+      "annotation": "Collagenase 3; Plays a role in the degradation of extracellular matrix proteins including fibrillar collagen, fibronectin, TNC and ACAN. Cleaves triple helical collagens, including type I, type II and type III collagen, but has the highest activity with soluble type II collagen. Can also degrade collagen type IV, type XIV and type X. May also function by activating or degrading key regulatory proteins, such as TGFB1 and CCN2. Plays a role in wound healing, tissue remodeling, cartilage degradation, bone development, bone mineralization and ossification. Required for normal embryonic bon [...] "
+    },
+    {
+      "queryIndex": 3,
+      "queryItem": "TNF",
+      "stringId": "9606.ENSP00000398698",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "TNF",
+      "annotation": "Tumor necrosis factor, membrane form; Cytokine that binds to TNFRSF1A/TNFR1 and TNFRSF1B/TNFBR. It is mainly secreted by macrophages and can induce cell death of certain tumor cell lines. It is potent pyrogen causing fever by direct action or by stimulation of interleukin-1 secretion and is implicated in the induction of cachexia, Under certain conditions it can stimulate cell proliferation and induce cell differentiation. Impairs regulatory T- cells (Treg) function in individuals with rheumatoid arthritis via FOXP3 dephosphorylation. Upregulates the expression of protein phosphatase 1 [...] "
+    },
+    {
+      "queryIndex": 4,
+      "queryItem": "IL6",
+      "stringId": "9606.ENSP00000385675",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "IL6",
+      "annotation": "Interleukin-6; Cytokine with a wide variety of biological functions. It is a potent inducer of the acute phase response. Plays an essential role in the final differentiation of B-cells into Ig-secreting cells Involved in lymphocyte and monocyte differentiation. Acts on B-cells, T-cells, hepatocytes, hematopoietic progenitor cells and cells of the CNS. Required for the generation of T(H)17 cells. Also acts as a myokine. It is discharged into the bloodstream after muscle contraction and acts to increase the breakdown of fats and to improve insulin resistance. It induces myeloma and plasm [...] "
+    },
+    {
+      "queryIndex": 5,
+      "queryItem": "IL1B",
+      "stringId": "9606.ENSP00000263341",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "IL1B",
+      "annotation": "Interleukin-1 beta; Potent proinflammatory cytokine. Initially discovered as the major endogenous pyrogen, induces prostaglandin synthesis, neutrophil influx and activation, T-cell activation and cytokine production, B- cell activation and antibody production, and fibroblast proliferation and collagen production. Promotes Th17 differentiation of T-cells. Synergizes with IL12/interleukin-12 to induce IFNG synthesis from T- helper 1 (Th1) cells."
+    },
+    {
+      "queryIndex": 6,
+      "queryItem": "IKBKB",
+      "stringId": "9606.ENSP00000430684",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "IKBKB",
+      "annotation": "Inhibitor of nuclear factor kappa-B kinase subunit beta; Serine kinase that plays an essential role in the NF-kappa-B signaling pathway which is activated by multiple stimuli such as inflammatory cytokines, bacterial or viral products, DNA damages or other cellular stresses. Acts as part of the canonical IKK complex in the conventional pathway of NF-kappa-B activation. Phosphorylates inhibitors of NF-kappa-B on 2 critical serine residues. These modifications allow polyubiquitination of the inhibitors and subsequent degradation by the proteasome. In turn, free NF-kappa-B is translocated [...] "
+    },
+    {
+      "queryIndex": 7,
+      "queryItem": "NLRP3",
+      "stringId": "9606.ENSP00000337383",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "NLRP3",
+      "annotation": "NACHT, LRR and PYD domains-containing protein 3; As the sensor component of the NLRP3 inflammasome, plays a crucial role in innate immunity and inflammation. In response to pathogens and other damage-associated signals, initiates the formation of the inflammasome polymeric complex, made of NLRP3, PYCARD and CASP1 (and possibly CASP4 and CASP5). Recruitment of proCASP1 to the inflammasome promotes its activation and CASP1-catalyzed IL1B and IL18 maturation and secretion in the extracellular milieu. Activation of NLRP3 inflammasome is also required for HMGB1 secretion. The active cytokin [...] "
+    },
+    {
+      "queryIndex": 8,
+      "queryItem": "HIF1A",
+      "stringId": "9606.ENSP00000437955",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "HIF1A",
+      "annotation": "Hypoxia-inducible factor 1-alpha; Functions as a master transcriptional regulator of the adaptive response to hypoxia. Under hypoxic conditions, activates the transcription of over 40 genes, including erythropoietin, glucose transporters, glycolytic enzymes, vascular endothelial growth factor, HILPDA, and other genes whose protein products increase oxygen delivery or facilitate metabolic adaptation to hypoxia. Plays an essential role in embryonic vascularization, tumor angiogenesis and pathophysiology of ischemic disease. Heterodimerizes with ARNT; heterodimer binds to core DNA sequenc [...] "
+    },
+    {
+      "queryIndex": 9,
+      "queryItem": "SIRT1",
+      "stringId": "9606.ENSP00000212015",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "SIRT1",
+      "annotation": "NAD-dependent protein deacetylase sirtuin-1; NAD-dependent protein deacetylase that links transcriptional regulation directly to intracellular energetics and participates in the coordination of several separated cellular functions such as cell cycle, response to DNA damage, metabolism, apoptosis and autophagy. Can modulate chromatin function through deacetylation of histones and can promote alterations in the methylation of histones and DNA, leading to transcriptional repression. Deacetylates a broad range of transcription factors and coregulators, thereby regulating target gene expres [...] "
+    },
+    {
+      "queryIndex": 10,
+      "queryItem": "SOX9",
+      "stringId": "9606.ENSP00000245479",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "SOX9",
+      "annotation": "Transcription factor SOX-9; Transcriptional regulator that plays a role in chondrocytes differentiation and skeletal development. Binds to the COL2A1 promoter and activates COL2A1 expression, as part of a complex with ZNF219 (By similarity)."
+    },
+    {
+      "queryIndex": 11,
+      "queryItem": "STAT3",
+      "stringId": "9606.ENSP00000264657",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "STAT3",
+      "annotation": "Signal transducer and activator of transcription 3; Signal transducer and transcription activator that mediates cellular responses to interleukins, KITLG/SCF, LEP and other growth factors. Once activated, recruits coactivators, such as NCOA1 or MED1, to the promoter region of the target gene. May mediate cellular responses to activated FGFR1, FGFR2, FGFR3 and FGFR4. Binds to the interleukin-6 (IL-6)-responsive elements identified in the promoters of various acute-phase protein genes. Activated by IL31 through IL31RA. Acts as a regulator of inflammatory response by regulating differenti [...] "
+    },
+    {
+      "queryIndex": 12,
+      "queryItem": "COL2A1",
+      "stringId": "9606.ENSP00000369889",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "COL2A1",
+      "annotation": "Collagen alpha-1(II) chain; Type II collagen is specific for cartilaginous tissues. It is essential for the normal embryonic development of the skeleton, for linear growth and for the ability of cartilage to resist compressive forces."
+    },
+    {
+      "queryIndex": 13,
+      "queryItem": "ACAN",
+      "stringId": "9606.ENSP00000387356",
+      "ncbiTaxonId": 9606,
+      "taxonName": "Homo sapiens",
+      "preferredName": "ACAN",
+      "annotation": "Aggrecan core protein 2; This proteoglycan is a major component of extracellular matrix of cartilagenous tissues. A major function of this protein is to resist compression in cartilage. It binds avidly to hyaluronic acid via an N-terminal globular region."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+receptor = MMP7_7WXX.pdbqt
+center_x = -34.437
+center_y = -17.165
+center_z = -8.272
+size_x = 32.250
+size_y = 27.000
+size_z = 22.500
+npts = 86 72 60
+spacing = 0.375
+reference_pocket = 7WXX_ChainB_peptide

@@ -1,0 +1,17 @@
+npts 60 60 60
+gridfld IL1B_8C3U.maps.fld
+spacing 0.375
+receptor_types A C HD N OA SA
+ligand_types A C HD N NA OA
+receptor IL1B_8C3U.pdbqt
+gridcenter -18.083 -5.039 -41.894
+smooth 0.5
+map IL1B_8C3U.A.map
+map IL1B_8C3U.C.map
+map IL1B_8C3U.HD.map
+map IL1B_8C3U.N.map
+map IL1B_8C3U.NA.map
+map IL1B_8C3U.OA.map
+elecmap IL1B_8C3U.e.map
+dsolvmap IL1B_8C3U.d.map
+dielectric -0.1465
