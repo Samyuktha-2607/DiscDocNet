@@ -1,9 +1,16 @@
-"""Database initialization and idempotent SQLite schema migration for DiscDockNet."""
+"""Database initialization, schema migration, and startup deployment bootstrap."""
+
+from __future__ import annotations
+
+import os
+from typing import Optional
 
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
+from sqlalchemy.orm import sessionmaker
 
-from database import Base, SessionLocal, engine
+from bootstrap_db import bootstrap_database, resolve_deployment_export_path
+from database import Base, engine
 import models  # noqa: F401
 from services.seed_data import seed_reference_data
 
@@ -22,6 +29,13 @@ COMPOUND_TARGET_MIGRATION_INDEXES = (
     ("ix_compound_targets_pmid", "pmid"),
     ("ix_compound_targets_source_record_id", "source_record_id"),
 )
+
+
+def _auto_bootstrap_enabled(override: Optional[bool] = None) -> bool:
+    if override is not None:
+        return override
+    raw = os.getenv("DISCDOCKNET_AUTO_BOOTSTRAP", "true").strip().lower()
+    return raw not in {"0", "false", "no", "off"}
 
 
 def ensure_schema_migrations(target_engine: Engine = engine) -> dict:
@@ -52,17 +66,28 @@ def ensure_schema_migrations(target_engine: Engine = engine) -> dict:
     }
 
 
-def init_database() -> None:
-    """Create all SQLite tables, migrate existing tables, and seed reference catalogs."""
-    Base.metadata.create_all(bind=engine)
-    ensure_schema_migrations(engine)
-    db = SessionLocal()
+def init_database(
+    target_engine: Engine = engine,
+    auto_bootstrap: Optional[bool] = None,
+) -> dict:
+    """Create tables, run additive migrations, and idempotently bootstrap research records."""
+    Base.metadata.create_all(bind=target_engine)
+    ensure_schema_migrations(target_engine)
+
+    if _auto_bootstrap_enabled(auto_bootstrap):
+        export_path = resolve_deployment_export_path()
+        if export_path.exists():
+            return bootstrap_database(target_engine=target_engine, export_path=export_path)
+
+    SessionFactory = sessionmaker(autocommit=False, autoflush=False, bind=target_engine)
+    db = SessionFactory()
     try:
         seed_reference_data(db)
     finally:
         db.close()
+    return {"mode": "reference_seed_only"}
 
 
 if __name__ == "__main__":
-    init_database()
-    print("DiscDockNet SQLite database initialized and migrated successfully.")
+    summary = init_database()
+    print(f"DiscDockNet SQLite database initialized successfully: {summary.get('total_final', 'reference seeded')}.")

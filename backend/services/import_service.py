@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 from datetime import datetime, timezone
 from io import StringIO
@@ -32,7 +33,9 @@ from models import (
     ProteinInteraction,
 )
 
-UPLOADS_DIR = PROJECT_ROOT / "datasets" / "uploads"
+UPLOADS_DIR = Path(
+    os.getenv("DISCDOCKNET_UPLOADS_DIR") or (PROJECT_ROOT / "datasets" / "uploads")
+).expanduser()
 
 
 def _sanitize_filename(name: str) -> str:
