@@ -245,8 +245,16 @@ async def upload_dataset_by_type(
             status_code=400,
             detail=f"Unsupported dataset_type '{dataset_type}'. Allowed values: {', '.join(importers.keys())}.",
         )
-    if replace_mode not in {"replace", "append"}:
-        raise HTTPException(status_code=400, detail="replace_mode must be 'replace' or 'append'.")
+    if replace_mode not in {"replace", "replace_uploaded", "append"}:
+        raise HTTPException(
+            status_code=400,
+            detail="replace_mode must be 'replace', 'replace_uploaded', or 'append'.",
+        )
+    if replace_mode == "replace_uploaded" and dataset_type != "compound_targets":
+        raise HTTPException(
+            status_code=400,
+            detail="replace_mode 'replace_uploaded' is only supported for 'compound_targets'.",
+        )
 
     raw_bytes = await file.read()
     upload, count, warnings = fn(

@@ -2,10 +2,12 @@ import React, { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { fetchProteins } from "../services/api";
 import DatasetUploadPanel from "../components/DatasetUploadPanel";
+import ModuleHeader from "../components/ModuleHeader";
 import { IntegrityNotice } from "../components/StatusNotices";
 
-export default function ProteinsPage() {
+export default function ProteinsPage({ onBackDashboard, onOpenWorkspace }) {
   const [proteins, setProteins] = useState([]);
+  const [allCategories, setAllCategories] = useState([]);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [error, setError] = useState("");
@@ -14,6 +16,9 @@ export default function ProteinsPage() {
     try {
       const data = await fetchProteins(q, cat);
       setProteins(data);
+      if (!q && !cat) {
+        setAllCategories(Array.from(new Set(data.map((p) => p.functional_category).filter(Boolean))));
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -23,29 +28,38 @@ export default function ProteinsPage() {
     load("", "");
   }, []);
 
-  const categories = Array.from(new Set(proteins.map((p) => p.functional_category).filter(Boolean)));
+  const categories = allCategories.length > 0
+    ? allCategories
+    : Array.from(new Set(proteins.map((p) => p.functional_category).filter(Boolean)));
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">IVDD-Associated Protein Explorer</h2>
-        <p className="page-subtitle">
-          Catalog of key intervertebral disc degeneration (IVDD) proteins including ECM proteases, inflammatory cytokines, NF-κB / inflammasome mediators, and structural matrix proteins.
-        </p>
-      </div>
+      <ModuleHeader
+        badge="14 Human Targets"
+        title="IVDD-Associated Protein Targets"
+        subtitle="Curated human IVDD protein catalog spanning extracellular matrix proteases, inflammatory cytokines, NF-κB/inflammasome mediators, and structural disc matrix genes."
+        guideText="Review UniProt accessions, RCSB PDB crystal/cryo-EM structures, and functional categories for the 14 human targets carried into PPI network analysis and molecular docking."
+        onBackDashboard={onBackDashboard}
+        onOpenWorkspace={onOpenWorkspace}
+      />
 
       <IntegrityNotice message="Association with IVDD in literature or Open Targets / DisGeNET does not by itself establish a protein as a validated therapeutic target without experimental validation." />
 
-      <DatasetUploadPanel
-        datasetType="gene_disease"
-        title="Import Open Targets / DisGeNET Gene-Disease Associations"
-        acceptedFormats=".csv,.tsv,.txt"
-        defaultSource="Open Targets / DisGeNET"
-        replaceMode="append"
-        canClear={false}
-        schemaHint="Required column: gene_symbol (or target.approvedSymbol / geneSymbol). Optional: protein_name, ensembl_id, uniprot_id, pdb_id, association_score, evidence_source."
-        onUploaded={() => load(query, category)}
-      />
+      <details className="upload-drawer">
+        <summary>Dataset Import / Management (Open Targets / DisGeNET Gene-Disease Catalog)</summary>
+        <div className="upload-drawer-body">
+          <DatasetUploadPanel
+            datasetType="gene_disease"
+            title="Import Open Targets / DisGeNET Gene-Disease Associations"
+            acceptedFormats=".csv,.tsv,.txt"
+            defaultSource="Open Targets / DisGeNET"
+            replaceMode="append"
+            canClear={false}
+            schemaHint="Required column: gene_symbol (or target.approvedSymbol / geneSymbol). Optional: protein_name, ensembl_id, uniprot_id, pdb_id, association_score, evidence_source."
+            onUploaded={() => load(query, category)}
+          />
+        </div>
+      </details>
 
       <form
         onSubmit={(e) => {

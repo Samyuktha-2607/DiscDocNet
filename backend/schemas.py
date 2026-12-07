@@ -1,8 +1,8 @@
 """Pydantic response and request schemas for DiscDockNet."""
 
 from datetime import datetime
-from typing import Any, Dict, List, Optional
-from pydantic import BaseModel, ConfigDict
+from typing import Any, Dict, List, Literal, Optional
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class CompoundTargetOut(BaseModel):
@@ -13,6 +13,12 @@ class CompoundTargetOut(BaseModel):
     gene_symbol: str
     interaction_type: Optional[str] = None
     confidence_score: Optional[float] = None
+    activity_type: Optional[str] = None
+    activity_value: Optional[float] = None
+    activity_units: Optional[str] = None
+    assay_id: Optional[str] = None
+    pmid: Optional[str] = None
+    source_record_id: Optional[str] = None
     evidence_source: str
 
 
@@ -271,3 +277,50 @@ class SearchResponseOut(BaseModel):
     hub_genes: List[HubGeneOut]
     go_results: List[GOResultOut]
     kegg_results: List[KEGGResultOut]
+
+
+
+class AssistantHistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=4000)
+
+
+class AssistantChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=2000)
+    history: List[AssistantHistoryMessage] = []
+
+    @field_validator("message")
+    @classmethod
+    def strip_non_empty(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Question message cannot be empty.")
+        return cleaned
+
+
+class AssistantSourceItem(BaseModel):
+    module: str
+    label: str
+    record_count: int
+    provenance: str
+
+
+class AssistantStatusOut(BaseModel):
+    provider: str
+    model: str
+    configured: bool
+    api_key_env_var: str
+    status_message: str
+    suggested_questions: List[str]
+    dataset_counts: Dict[str, int]
+
+
+class AssistantChatResponse(BaseModel):
+    answer: str
+    mode: Literal["llm", "db_fallback_unconfigured", "db_fallback_error"]
+    provider: str
+    model: str
+    configured: bool
+    error: Optional[str] = None
+    sources: List[AssistantSourceItem] = []
+    disclaimer: str

@@ -7,18 +7,22 @@ export default function DatasetUploadPanel({
   title,
   acceptedFormats = ".csv,.tsv,.txt",
   schemaHint,
+  extraGuide = null,
   defaultSource = "User Upload",
+  defaultReplaceMode = "replace",
+  allowScopedReplace = false,
   canClear = true,
   hasData = false,
   onUploaded,
 }) {
   const [file, setFile] = useState(null);
   const [source, setSource] = useState(defaultSource);
-  const [replaceMode, setReplaceMode] = useState("replace");
+  const [replaceMode, setReplaceMode] = useState(defaultReplaceMode);
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [warnings, setWarnings] = useState([]);
 
   async function handleUpload(e) {
     e.preventDefault();
@@ -29,9 +33,11 @@ export default function DatasetUploadPanel({
     setLoading(true);
     setError("");
     setSuccess("");
+    setWarnings([]);
     try {
       const resp = await uploadDataset(datasetType, file, source, replaceMode, notes);
       setSuccess(resp.message);
+      setWarnings(Array.isArray(resp.warnings) ? resp.warnings : []);
       setFile(null);
       e.target.reset();
       if (onUploaded) await onUploaded(resp);
@@ -46,6 +52,7 @@ export default function DatasetUploadPanel({
     setLoading(true);
     setError("");
     setSuccess("");
+    setWarnings([]);
     try {
       const resp = await clearDataset(datasetType);
       setSuccess(resp.message);
@@ -73,6 +80,8 @@ export default function DatasetUploadPanel({
         )}
       </div>
 
+      {extraGuide && <div style={{ marginBottom: 12 }}>{extraGuide}</div>}
+
       <form onSubmit={handleUpload} className="toolbar" style={{ marginBottom: 0 }}>
         <input
           type="file"
@@ -94,8 +103,18 @@ export default function DatasetUploadPanel({
           onChange={(e) => setReplaceMode(e.target.value)}
           className="select"
         >
-          <option value="replace">Replace existing</option>
-          <option value="append">Append rows</option>
+          {allowScopedReplace ? (
+            <>
+              <option value="replace_uploaded">Replace uploaded compounds only</option>
+              <option value="append">Append (skip exact duplicates)</option>
+              <option value="replace">Replace all compounds (global)</option>
+            </>
+          ) : (
+            <>
+              <option value="replace">Replace existing</option>
+              <option value="append">Append rows</option>
+            </>
+          )}
         </select>
         <input
           type="text"
@@ -119,7 +138,16 @@ export default function DatasetUploadPanel({
       {success && (
         <div className="notice notice-success" style={{ marginTop: 12, marginBottom: 0 }}>
           <CheckCircle2 size={17} style={{ flexShrink: 0, marginTop: 2 }} />
-          <div>{success}</div>
+          <div>
+            <div>{success}</div>
+            {warnings.length > 0 && (
+              <ul style={{ margin: "6px 0 0 18px", padding: 0, fontSize: 12.5 }}>
+                {warnings.map((w, idx) => (
+                  <li key={idx}>{w}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       )}
     </div>

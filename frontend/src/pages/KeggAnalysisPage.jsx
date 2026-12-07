@@ -2,9 +2,10 @@ import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { fetchKEGGResults } from "../services/api";
 import DatasetUploadPanel from "../components/DatasetUploadPanel";
+import ModuleHeader from "../components/ModuleHeader";
 import { PendingNotice, IntegrityNotice } from "../components/StatusNotices";
 
-export default function KeggAnalysisPage() {
+export default function KeggAnalysisPage({ onBackDashboard, onOpenWorkspace }) {
   const [data, setData] = useState(null);
   const [significantOnly, setSignificantOnly] = useState(false);
   const [error, setError] = useState("");
@@ -35,24 +36,31 @@ export default function KeggAnalysisPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">KEGG Pathway Enrichment Analysis</h2>
-        <p className="page-subtitle">
-          Hypergeometric KEGG pathway enrichment across the 14 curated IVDD targets (12/14 KEGG-annotated; ACAN &amp; ADAMTS5 unannotated in human KEGG) against the 1,365 KEGG-annotated subset of the 1,896-gene IVDD background.
-        </p>
-      </div>
+      <ModuleHeader
+        badge="KEGG hsa • 46 Significant / 127 Tested"
+        title="KEGG Pathway Enrichment Analysis"
+        subtitle="Hypergeometric KEGG pathway enrichment across the 14 curated IVDD targets (12/14 KEGG-annotated; ACAN & ADAMTS5 unannotated in human KEGG) against the 1,365 KEGG-annotated subset of the 1,896-gene IVDD background."
+        guideText="Filter by Benjamini–Hochberg FDR < 0.05 and inspect GeneRatio, BgRatio, Fold Enrichment, and mapped gene lists across signaling pathways (IL-17, TNF, NOD-like receptor, NF-κB, Toll-like receptor)."
+        onBackDashboard={onBackDashboard}
+        onOpenWorkspace={onOpenWorkspace}
+      />
 
       <IntegrityNotice message="Exploratory Pathway Notice: Significance requires Benjamini–Hochberg FDR < 0.05 under the custom IVDD background. Shared NF-κB/cytokine cassettes can enrich broad disease/infection maps without implying infectious etiology; enrichment does not establish experimental pathway activation or inhibition." />
 
-      <DatasetUploadPanel
-        datasetType="kegg"
-        title="Import KEGG Pathway Enrichment Results (CSV / TSV)"
-        acceptedFormats=".csv,.tsv,.txt"
-        defaultSource="KEGG / clusterProfiler"
-        schemaHint="Required columns: pathway_id, pathway_name, gene_count, p_value. Optional: category, fdr, fold_enrichment, genes."
-        hasData={Boolean(data?.has_data)}
-        onUploaded={() => load(significantOnly)}
-      />
+      <details className="upload-drawer" open={Boolean(data && !data.has_data)}>
+        <summary>Dataset Import / Management (Upload or Replace KEGG CSV/TSV)</summary>
+        <div className="upload-drawer-body">
+          <DatasetUploadPanel
+            datasetType="kegg"
+            title="Import KEGG Pathway Enrichment Results (CSV / TSV)"
+            acceptedFormats=".csv,.tsv,.txt"
+            defaultSource="KEGG / clusterProfiler"
+            schemaHint="Required columns: pathway_id, pathway_name, gene_count, p_value. Optional: category, fdr, fold_enrichment, genes."
+            hasData={Boolean(data?.has_data)}
+            onUploaded={() => load(significantOnly)}
+          />
+        </div>
+      </details>
 
       {error && <div className="notice notice-error">{error}</div>}
 

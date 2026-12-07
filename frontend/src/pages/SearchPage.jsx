@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { runGlobalSearch } from "../services/api";
 
-export default function SearchPage({ initialQuery = "" }) {
+export default function SearchPage({ initialQuery = "", embedded = false }) {
   const [query, setQuery] = useState(initialQuery);
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -37,12 +37,14 @@ export default function SearchPage({ initialQuery = "" }) {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">Global Research Search</h2>
-        <p className="page-subtitle">
-          Search across nutraceutical compound names, protein names, gene symbols, PDB IDs, docking records, hub genes, GO terms, and KEGG pathways.
-        </p>
-      </div>
+      {!embedded && (
+        <div className="page-header">
+          <h2 className="page-title">Global Research Search</h2>
+          <p className="page-subtitle">
+            Search across nutraceutical compound names, protein names, gene symbols, PDB IDs, docking records, hub genes, GO terms, and KEGG pathways.
+          </p>
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="toolbar">
         <div className="topbar-search" style={{ maxWidth: 460 }}>

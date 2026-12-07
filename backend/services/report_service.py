@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections import Counter
 import csv
 from datetime import datetime, timezone
+import html
 from io import BytesIO, StringIO
 from typing import List
 
@@ -14,7 +16,16 @@ from reportlab.lib.units import inch
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 from sqlalchemy.orm import Session
 
-from models import Compound, DockingResult, GOResult, HubGene, KEGGResult, Protein, ProteinInteraction
+from models import (
+    Compound,
+    CompoundTarget,
+    DockingResult,
+    GOResult,
+    HubGene,
+    KEGGResult,
+    Protein,
+    ProteinInteraction,
+)
 
 
 def export_section_csv(db: Session, section: str) -> tuple[str, str]:
@@ -175,6 +186,49 @@ def export_section_csv(db: Session, section: str) -> tuple[str, str]:
             )
         return buf.getvalue(), "discdocknet_kegg_analysis.csv"
 
+    if section == "compound_targets":
+        writer.writerow(
+            [
+                "compound_name",
+                "gene_symbol",
+                "interaction_type",
+                "confidence_score",
+                "evidence_source",
+                "activity_type",
+                "activity_value",
+                "activity_units",
+                "assay_id",
+                "pmid",
+                "source_record_id",
+            ]
+        )
+        ct_rows = (
+            db.query(CompoundTarget)
+            .order_by(
+                CompoundTarget.compound_name,
+                CompoundTarget.gene_symbol,
+                CompoundTarget.id,
+            )
+            .all()
+        )
+        for ct in ct_rows:
+            writer.writerow(
+                [
+                    ct.compound_name,
+                    ct.gene_symbol,
+                    ct.interaction_type if ct.interaction_type is not None else "",
+                    ct.confidence_score if ct.confidence_score is not None else "",
+                    ct.evidence_source if ct.evidence_source is not None else "",
+                    ct.activity_type if ct.activity_type is not None else "",
+                    ct.activity_value if ct.activity_value is not None else "",
+                    ct.activity_units if ct.activity_units is not None else "",
+                    ct.assay_id if ct.assay_id is not None else "",
+                    ct.pmid if ct.pmid is not None else "",
+                    ct.source_record_id if ct.source_record_id is not None else "",
+                ]
+            )
+        return buf.getvalue(), "discdocknet_compound_targets.csv"
+
     raise ValueError(f"Unknown export section: {section}")
 
 
@@ -213,6 +267,18 @@ def generate_research_summary_pdf(db: Session) -> bytes:
 
     compounds = db.query(Compound).order_by(Compound.name).all()
     proteins = db.query(Protein).order_by(Protein.gene_symbol).all()
+    ct_rows = (
+        db.query(CompoundTarget)
+        .order_by(CompoundTarget.compound_name, CompoundTarget.gene_symbol, CompoundTarget.id)
+        .all()
+    )
+    exp_ct_count = sum(1 for row in ct_rows if row.activity_value is not None)
+    ct_source_counts = Counter((row.evidence_source or "Imported").strip() for row in ct_rows)
+    ct_source_summary = (
+        ", ".join(f"{html.escape(src, quote=False)} ({cnt})" for src, cnt in ct_source_counts.most_common(10))
+        if ct_source_counts
+        else "None imported yet"
+    )
     docking = db.query(DockingResult).order_by(DockingResult.binding_energy).all()
     ppi_count = db.query(ProteinInteraction).count()
     hubs = db.query(HubGene).order_by(HubGene.ranking).all()
@@ -240,6 +306,11 @@ def generate_research_summary_pdf(db: Session) -> bytes:
                 ["Module", "Records Available", "Status"],
                 ["Nutraceutical Compounds", str(len(compounds)), "Reference catalog loaded"],
                 ["IVDD-Associated Proteins", str(len(proteins)), "Reference catalog loaded"],
+                [
+                    "Compound-Target Associations",
+                    str(len(ct_rows)),
+                    f"{exp_ct_count} with experimental activity" if ct_rows else "Compound-target import pending",
+                ],
                 ["Molecular Docking (AutoDock 4.2.6)", str(len(docking)), "Imported" if docking else "Docking analysis pending"],
                 ["PPI Network Edges (STRING)", str(ppi_count), "Imported" if ppi_count else "PPI import pending"],
                 ["Hub Genes (cytoHubba)", str(len(hubs)), "Imported" if hubs else "Hub gene import pending"],
@@ -263,7 +334,14 @@ def generate_research_summary_pdf(db: Session) -> bytes:
             ],
             [1.3 * inch, 1.1 * inch, 1.3 * inch, 1.2 * inch, 2.3 * inch],
         ),
-        Paragraph("3. IVDD-Associated Proteins (Reference Catalog)", h2_style),
+        Paragraph("3. Compound-Target Associations &amp; Experimental Activity Summary", h2_style),
+        Paragraph(
+            f"<b>Total Associations:</b> {len(ct_rows)} &bull; "
+            f"<b>With Experimental Activity:</b> {exp_ct_count} &bull; "
+            f"<b>Evidence Sources:</b> {ct_source_summary}",
+            body_style,
+        ),
+        Paragraph("4. IVDD-Associated Proteins (Reference Catalog)", h2_style),
         _styled_table(
             [["Gene", "Protein Name", "UniProt", "PDB", "Category"]]
             + [
@@ -274,7 +352,7 @@ def generate_research_summary_pdf(db: Session) -> bytes:
         ),
     ]
 
-    story.append(Paragraph("4. Molecular Docking Results", h2_style))
+    story.append(Paragraph("5. Molecular Docking Results", h2_style))
     if docking:
         story.append(
             _styled_table(
@@ -296,7 +374,7 @@ def generate_research_summary_pdf(db: Session) -> bytes:
     else:
         story.append(Paragraph("Docking analysis pending. No AutoDock / docking CSV results have been imported yet.", body_style))
 
-    story.append(Paragraph("5. Hub Genes & Functional Enrichment", h2_style))
+    story.append(Paragraph("6. Hub Genes & Functional Enrichment", h2_style))
     if hubs:
         story.append(
             _styled_table(

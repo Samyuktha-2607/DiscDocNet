@@ -9,11 +9,28 @@ import {
   ResponsiveContainer,
   Cell,
 } from "recharts";
-import { FlaskConical, Dna, Activity, Network, Award, Route, CheckCircle2, Clock } from "lucide-react";
+import {
+  FlaskConical,
+  Dna,
+  Activity,
+  Award,
+  Route,
+  ArrowRight,
+  ChevronRight,
+  Database,
+} from "lucide-react";
 import { fetchDashboard } from "../services/api";
 import { IntegrityNotice } from "../components/StatusNotices";
 
 const TEAL_NAVY_PALETTE = ["#0f2942", "#0f766e", "#1d4ed8", "#0d9488", "#334155", "#0284c7", "#115e59"];
+
+const WORKFLOW_STEPS = [
+  { id: "compounds", step: "01", title: "Data Collection" },
+  { id: "docking", step: "02", title: "Molecular Docking" },
+  { id: "ppi", step: "03", title: "PPI Analysis" },
+  { id: "hubs", step: "04", title: "Hub Identification" },
+  { id: "go", step: "05", title: "GO and KEGG Enrichment" },
+];
 
 export default function DashboardPage({ onNavigate }) {
   const [stats, setStats] = useState(null);
@@ -26,43 +43,32 @@ export default function DashboardPage({ onNavigate }) {
   }, []);
 
   if (error) return <div className="notice notice-error">Failed to load dashboard: {error}</div>;
-  if (!stats) return <div className="card">Loading DiscDockNet dashboard...</div>;
-
-  const pipelineSteps = [
-    { label: "Reference Nutraceuticals (SDF)", ready: true, detail: `${stats.compounds_count} compounds loaded`, tab: "compounds" },
-    { label: "IVDD Protein Target Catalog", ready: true, detail: `${stats.proteins_count} reference proteins`, tab: "proteins" },
-    { label: "Molecular Docking (AutoDock 4.2.6)", ready: stats.docking_performed, detail: stats.docking_performed ? `${stats.docking_status_counts?.completed ?? stats.docking_records_count} completed, ${stats.docking_status_counts?.failed ?? 0} failed, ${stats.docking_status_counts?.incomplete ?? 0} incomplete` : "Docking analysis pending", tab: "docking" },
-    { label: "STRING PPI Network", ready: stats.ppi_imported, detail: stats.ppi_imported ? `${stats.ppi_edges_count} interaction edges` : "Awaiting CSV/TSV/JSON upload", tab: "ppi" },
-    { label: "cytoHubba Hub Genes", ready: stats.hub_genes_imported, detail: stats.hub_genes_imported ? `${stats.hub_genes_count} ranked genes` : "Awaiting cytoHubba upload", tab: "hubs" },
-    { label: "GO Enrichment (BP/MF/CC)", ready: stats.go_imported, detail: stats.go_imported ? `${stats.significant_go_terms_count ?? 0} significant / ${stats.go_terms_count} total` : "Awaiting GO CSV/TSV upload", tab: "go" },
-    { label: "KEGG Pathway Enrichment", ready: stats.kegg_imported, detail: stats.kegg_imported ? `${stats.significant_pathways_count} significant / ${stats.kegg_pathways_count} total` : "Awaiting KEGG CSV/TSV upload", tab: "kegg" },
-  ];
+  if (!stats) return <div className="card">Loading DiscDockNet research dashboard...</div>;
 
   return (
-    <div>
-      <div className="page-header">
-        <div style={{ display: "flex", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
-          <span className="badge badge-navy">Intervertebral Disc Degeneration (IVDD)</span>
-          <span className="badge badge-teal">Network Pharmacology &amp; Docking Platform</span>
-        </div>
-        <h2 className="page-title">{stats.project_title}</h2>
-        <p className="page-subtitle">{stats.project_description}</p>
-      </div>
+    <div className="dashboard-clean">
+      <header className="dashboard-welcome">
+        <span className="badge badge-teal" style={{ marginBottom: 8 }}>
+          Intervertebral Disc Degeneration (IVDD)
+        </span>
+        <h2 className="page-title">DiscDockNet Research Dashboard</h2>
+        <p className="page-subtitle dashboard-lead">
+          Integrated workspace summarizing validated nutraceutical docking, IVDD protein targets, STRING interaction topology, hub genes, and pathway enrichment.
+        </p>
+      </header>
 
-      <IntegrityNotice message="Scientific Integrity Policy: Reference compound descriptors and IVDD protein metadata are preloaded for study organization. Molecular docking scores, PPI edges, hub genes, GO terms, and KEGG pathway significance remain empty/pending until verified datasets are imported." />
-
-      <div className="stats-grid">
-        <div className="stat-card" onClick={() => onNavigate("compounds")} style={{ cursor: "pointer" }}>
+      <div className="stats-grid stats-grid-5">
+        <div className="stat-card stat-card-interactive" onClick={() => onNavigate("compounds")}>
           <div className="stat-label"><FlaskConical size={14} /> Nutraceutical Compounds</div>
           <div className="stat-value">{stats.compounds_count}</div>
           <div className="stat-foot">Curcumin, Quercetin, Resveratrol, Melatonin, Baicalein</div>
         </div>
-        <div className="stat-card teal" onClick={() => onNavigate("proteins")} style={{ cursor: "pointer" }}>
-          <div className="stat-label"><Dna size={14} /> IVDD Target Proteins</div>
+        <div className="stat-card teal stat-card-interactive" onClick={() => onNavigate("proteins")}>
+          <div className="stat-label"><Dna size={14} /> IVDD Targets</div>
           <div className="stat-value">{stats.proteins_count}</div>
           <div className="stat-foot">{stats.compound_target_count} imported compound-target links</div>
         </div>
-        <div className="stat-card" onClick={() => onNavigate("docking")} style={{ cursor: "pointer" }}>
+        <div className="stat-card stat-card-interactive" onClick={() => onNavigate("docking")}>
           <div className="stat-label"><Activity size={14} /> Docking Records</div>
           <div className="stat-value">{stats.docking_records_count}</div>
           <div className="stat-foot">
@@ -71,14 +77,14 @@ export default function DashboardPage({ onNavigate }) {
               : "Docking analysis pending"}
           </div>
         </div>
-        <div className="stat-card teal" onClick={() => onNavigate("hubs")} style={{ cursor: "pointer" }}>
-          <div className="stat-label"><Award size={14} /> Hub Genes Identified</div>
+        <div className="stat-card teal stat-card-interactive" onClick={() => onNavigate("hubs")}>
+          <div className="stat-label"><Award size={14} /> Hub Genes</div>
           <div className="stat-value">{stats.hub_genes_count}</div>
           <div className="stat-foot">
-            {stats.hub_genes_imported ? `${stats.ppi_edges_count} PPI edges` : "cytoHubba import pending"}
+            {stats.hub_genes_imported ? `${stats.ppi_edges_count} STRING PPI edges` : "cytoHubba import pending"}
           </div>
         </div>
-        <div className="stat-card" onClick={() => onNavigate("kegg")} style={{ cursor: "pointer" }}>
+        <div className="stat-card stat-card-interactive" onClick={() => onNavigate("kegg")}>
           <div className="stat-label"><Route size={14} /> Significant Pathways</div>
           <div className="stat-value">{stats.significant_pathways_count}</div>
           <div className="stat-foot">
@@ -87,10 +93,34 @@ export default function DashboardPage({ onNavigate }) {
         </div>
       </div>
 
-      <div className="grid-2" style={{ marginBottom: 18 }}>
+      <section className="card workflow-compact-card" aria-label="Research Workflow">
+        <div className="workflow-compact-head">
+          <h3 className="card-title" style={{ margin: 0 }}>Research Workflow</h3>
+          <span className="workflow-compact-meta">Click any stage to view details</span>
+        </div>
+        <div className="workflow-compact-strip">
+          {WORKFLOW_STEPS.map((st, idx) => (
+            <React.Fragment key={st.step}>
+              <button
+                type="button"
+                className="workflow-compact-node"
+                onClick={() => onNavigate(st.id)}
+              >
+                <span className="workflow-compact-num">{st.step}</span>
+                <span className="workflow-compact-title">{st.title}</span>
+              </button>
+              {idx < WORKFLOW_STEPS.length - 1 && (
+                <ChevronRight size={16} className="workflow-arrow" aria-hidden="true" />
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      </section>
+
+      <div className="grid-2 dashboard-charts-row">
         <div className="card">
           <h3 className="card-title">Nutraceutical Physicochemical Profile (MW vs. TPSA)</h3>
-          <div style={{ width: "100%", height: 260 }}>
+          <div style={{ width: "100%", height: 250 }}>
             <ResponsiveContainer>
               <BarChart data={stats.compounds_overview} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -106,7 +136,7 @@ export default function DashboardPage({ onNavigate }) {
 
         <div className="card">
           <h3 className="card-title">IVDD-Associated Proteins by Biological Category</h3>
-          <div style={{ width: "100%", height: 260 }}>
+          <div style={{ width: "100%", height: 250 }}>
             <ResponsiveContainer>
               <BarChart
                 data={stats.proteins_by_category}
@@ -128,69 +158,47 @@ export default function DashboardPage({ onNavigate }) {
         </div>
       </div>
 
-      <div className="grid-2">
-        <div className="card">
-          <h3 className="card-title"><Network size={16} /> Analysis Workflow Status</h3>
+      <section className="card dashboard-activity-card">
+        <div className="workflow-compact-head" style={{ marginBottom: 12 }}>
+          <h3 className="card-title" style={{ margin: 0 }}>
+            <Database size={16} /> Recent Dataset Summary
+          </h3>
+          <button type="button" className="btn btn-outline btn-sm" onClick={() => onNavigate("workspace")}>
+            Open Data Workspace <ArrowRight size={13} />
+          </button>
+        </div>
+
+        {stats.recent_uploads.length === 0 ? (
+          <p style={{ color: "var(--text-secondary)", fontSize: 13.5, margin: 0 }}>
+            No external result files have been imported yet. Use Data Workspace to import or export datasets.
+          </p>
+        ) : (
           <div className="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Research Stage</th>
-                  <th>Status</th>
-                  <th>Summary</th>
+                  <th>Dataset</th>
+                  <th>Filename</th>
+                  <th>Source</th>
+                  <th>Rows</th>
                 </tr>
               </thead>
               <tbody>
-                {pipelineSteps.map((step) => (
-                  <tr key={step.label} onClick={() => onNavigate(step.tab)} style={{ cursor: "pointer" }}>
-                    <td><strong>{step.label}</strong></td>
-                    <td>
-                      {step.ready ? (
-                        <span className="badge badge-green"><CheckCircle2 size={12} /> Ready</span>
-                      ) : (
-                        <span className="badge badge-amber"><Clock size={12} /> Pending</span>
-                      )}
-                    </td>
-                    <td>{step.detail}</td>
+                {stats.recent_uploads.map((u) => (
+                  <tr key={u.id}>
+                    <td><span className="badge badge-navy">{u.dataset_type}</span></td>
+                    <td className="mono">{u.original_filename}</td>
+                    <td>{u.source}</td>
+                    <td>{u.row_count}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        )}
+      </section>
 
-        <div className="card">
-          <h3 className="card-title">Recent Dataset Imports</h3>
-          {stats.recent_uploads.length === 0 ? (
-            <p style={{ color: "var(--text-secondary)", fontSize: 13.5, margin: 0 }}>
-              No external result files have been imported yet. Use the upload panels inside Docking, PPI Network, Hub Genes, GO, or KEGG modules to import your CSV/TSV/JSON files.
-            </p>
-          ) : (
-            <div className="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Dataset</th>
-                    <th>Filename</th>
-                    <th>Source</th>
-                    <th>Rows</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {stats.recent_uploads.map((u) => (
-                    <tr key={u.id}>
-                      <td><span className="badge badge-navy">{u.dataset_type}</span></td>
-                      <td className="mono">{u.original_filename}</td>
-                      <td>{u.source}</td>
-                      <td>{u.row_count}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
-      </div>
+      <IntegrityNotice message="Scientific Integrity Policy: All docking scores, PPI edges, hub gene rankings, and GO/KEGG statistics reflect verified database records without fabricated values or automated clinical claims." />
     </div>
   );
 }

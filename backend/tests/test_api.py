@@ -253,7 +253,7 @@ def test_compound_targets_gene_disease_and_empty_file_validation():
     )
     assert empty_resp.status_code == 400
 
-    # Compound-target CSV import
+    # Legacy 5-column Compound-target CSV import remains backward-compatible
     ct_csv = "compound_name,gene_symbol,interaction_type,confidence_score,evidence_source\nCurcumin,IKBKB,Inhibitor candidate,0.82,STITCH\n"
     r_ct = client.post(
         "/api/datasets/upload/compound_targets",
@@ -263,7 +263,15 @@ def test_compound_targets_gene_disease_and_empty_file_validation():
     assert r_ct.status_code == 200
     comps = client.get("/api/compounds/search?q=Curcumin").json()
     assert len(comps[0]["associated_targets"]) == 1
-    assert comps[0]["associated_targets"][0]["gene_symbol"] == "IKBKB"
+    legacy_row = comps[0]["associated_targets"][0]
+    assert legacy_row["gene_symbol"] == "IKBKB"
+    assert legacy_row["confidence_score"] == pytest.approx(0.82)
+    assert legacy_row["activity_type"] is None
+    assert legacy_row["activity_value"] is None
+    assert legacy_row["activity_units"] is None
+    assert legacy_row["assay_id"] is None
+    assert legacy_row["pmid"] is None
+    assert legacy_row["source_record_id"] is None
 
     # Open Targets / DisGeNET TSV import
     gd_tsv = "target.approvedSymbol\ttargetId\tglobalScore\tdatasourceId\nMMP13\tENSG00000137745\t0.74\tOpenTargets\n"
@@ -277,3 +285,277 @@ def test_compound_targets_gene_disease_and_empty_file_validation():
     assert mmp13["ensembl_id"] == "ENSG00000137745"
     assert mmp13["ivdd_association_score"] == pytest.approx(0.74)
     assert mmp13["evidence_source"] == "OpenTargets"
+
+
+def test_compound_target_migration_preserves_existing_rows_and_is_idempotent(tmp_path):
+    from sqlalchemy import inspect as sa_inspect, text
+    from init_db import ensure_schema_migrations
+
+    legacy_db = tmp_path / "legacy.db"
+    eng = create_engine(f"sqlite:///{legacy_db}", connect_args={"check_same_thread": False})
+    try:
+        with eng.begin() as conn:
+            conn.execute(
+                text(
+                    """
+                    CREATE TABLE compound_targets (
+                        id INTEGER PRIMARY KEY,
+                        compound_id INTEGER,
+                        protein_id INTEGER,
+                        compound_name VARCHAR(128) NOT NULL,
+                        gene_symbol VARCHAR(64) NOT NULL,
+                        interaction_type VARCHAR(128),
+                        confidence_score FLOAT,
+                        evidence_source VARCHAR(255) NOT NULL,
+                        dataset_upload_id INTEGER
+                    )
+                    """
+                )
+            )
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO compound_targets
+                    (id, compound_id, protein_id, compound_name, gene_symbol, interaction_type, confidence_score, evidence_source, dataset_upload_id)
+                    VALUES (1, 1, 3, 'Curcumin', 'MMP13', 'Curated', 0.91, 'STITCH', NULL)
+                    """
+                )
+            )
+
+        first = ensure_schema_migrations(eng)
+        assert set(first["added_columns"]) == {
+            "activity_type",
+            "activity_value",
+            "activity_units",
+            "assay_id",
+            "pmid",
+            "source_record_id",
+        }
+        assert len(first["created_indexes"]) == 4
+
+        second = ensure_schema_migrations(eng)
+        assert second["added_columns"] == []
+        assert second["created_indexes"] == []
+
+        cols = {c["name"] for c in sa_inspect(eng).get_columns("compound_targets")}
+        assert {
+            "activity_type",
+            "activity_value",
+            "activity_units",
+            "assay_id",
+            "pmid",
+            "source_record_id",
+        }.issubset(cols)
+
+        with eng.connect() as conn:
+            row = conn.execute(
+                text(
+                    "SELECT compound_name, gene_symbol, confidence_score, activity_type, activity_value, activity_units, assay_id, pmid, source_record_id FROM compound_targets WHERE id = 1"
+                )
+            ).fetchone()
+            assert row == ("Curcumin", "MMP13", pytest.approx(0.91), None, None, None, None, None, None)
+    finally:
+        eng.dispose()
+
+
+def test_compound_target_experimental_activity_validation_and_units():
+    # Valid CSV testing IC50/Ki/Kd/EC50 preservation, micro-unit variants (uM, µM, μM), NULLs, and confidence separation
+    valid_csv = (
+        "compound_name,gene_symbol,interaction_type,confidence_score,activity_type,activity_value,activity_units,assay_id,pmid,source_record_id,evidence_source\n"
+        "Curcumin,MMP13,Inhibitor,0.95,IC50,1.25,\u00b5M,CHEMBL_ASSAY_1,PMID:12345678,ACT_001,ChEMBL\n"
+        "Quercetin,IKBKB,Inhibitor,,ki,320,nM,CHEMBL_ASSAY_2,23456789,ACT_002,BindingDB\n"
+        "Resveratrol,SIRT1,Activator,0.88,EC50,2.5,\u03bcM,CHEMBL_ASSAY_3,,ACT_003,ChEMBL\n"
+        "Melatonin,TNF,Direct Binding,,Kd,0.4,uM,BIND_ASSAY_4,34567890,ACT_004,BindingDB\n"
+        "Baicalein,IL1B,Predicted Link,0.77,,,,,,,STITCH\n"
+    )
+    ok = client.post(
+        "/api/datasets/upload/compound_targets",
+        data={"source": "Mixed Curated", "replace_mode": "replace"},
+        files={"file": ("exp_ct.csv", valid_csv.encode("utf-8"), "text/csv")},
+    )
+    assert ok.status_code == 200
+    assert ok.json()["imported_rows"] == 5
+
+    cur = client.get("/api/compounds/search?q=Curcumin").json()[0]["associated_targets"][0]
+    assert cur["activity_type"] == "IC50"
+    assert cur["activity_value"] == pytest.approx(1.25)
+    assert cur["activity_units"] == "uM"
+    assert cur["confidence_score"] == pytest.approx(0.95)
+    assert cur["assay_id"] == "CHEMBL_ASSAY_1"
+    assert cur["pmid"] == "12345678"
+    assert cur["source_record_id"] == "ACT_001"
+    assert cur["evidence_source"] == "ChEMBL"
+
+    que = client.get("/api/compounds/search?q=Quercetin").json()[0]["associated_targets"][0]
+    assert que["activity_type"] == "Ki"
+    assert que["activity_units"] == "nM"
+    assert que["confidence_score"] is None
+
+    resv = client.get("/api/compounds/search?q=Resveratrol").json()[0]["associated_targets"][0]
+    assert resv["activity_type"] == "EC50"
+    assert resv["activity_units"] == "uM"
+
+    mel = client.get("/api/compounds/search?q=Melatonin").json()[0]["associated_targets"][0]
+    assert mel["activity_type"] == "Kd"
+    assert mel["activity_units"] == "uM"
+
+    bai = client.get("/api/compounds/search?q=Baicalein").json()[0]["associated_targets"][0]
+    assert bai["confidence_score"] == pytest.approx(0.77)
+    assert bai["activity_type"] is None
+    assert bai["activity_value"] is None
+    assert bai["activity_units"] is None
+
+    # Windows-1252 encoded µM should also decode and normalize cleanly
+    cp1252_csv = (
+        "compound_name,gene_symbol,activity_type,activity_value,activity_units\n"
+        "Curcumin,TNF,IC50,3.5,\u00b5M\n"
+    ).encode("cp1252")
+    ok_cp = client.post(
+        "/api/datasets/upload/compound_targets",
+        data={"source": "ChEMBL", "replace_mode": "append"},
+        files={"file": ("cp1252.csv", cp1252_csv, "text/csv")},
+    )
+    assert ok_cp.status_code == 200
+
+    # Reject missing activity_type when activity_value is supplied
+    missing_type = "compound_name,gene_symbol,activity_value,activity_units\nCurcumin,MMP13,1.5,uM\n"
+    r1 = client.post(
+        "/api/datasets/upload/compound_targets",
+        files={"file": ("no_type.csv", missing_type.encode("utf-8"), "text/csv")},
+    )
+    assert r1.status_code == 400
+    assert "activity_type" in r1.json()["detail"]
+
+    # Reject missing activity_units for concentration-based endpoint
+    missing_units = "compound_name,gene_symbol,activity_type,activity_value\nCurcumin,MMP13,IC50,1.5\n"
+    r2 = client.post(
+        "/api/datasets/upload/compound_targets",
+        files={"file": ("no_units.csv", missing_units.encode("utf-8"), "text/csv")},
+    )
+    assert r2.status_code == 400
+    assert "activity_units" in r2.json()["detail"]
+
+    # Reject censored measurements like >10000 or <0.5 without silently stripping qualifiers
+    for bad_val in (">10000", "<0.5", "~2.0"):
+        censored = f"compound_name,gene_symbol,activity_type,activity_value,activity_units\nCurcumin,MMP13,IC50,{bad_val},nM\n"
+        r3 = client.post(
+            "/api/datasets/upload/compound_targets",
+            files={"file": ("censored.csv", censored.encode("utf-8"), "text/csv")},
+        )
+        assert r3.status_code == 400
+        assert "censored" in r3.json()["detail"].lower()
+
+
+def test_compound_target_scoped_replace_append_dedup_and_exports():
+    import base64
+    import csv
+    import io
+    import re
+    import zlib
+
+    # Seed initial records for two compounds: Curcumin and Quercetin
+    initial_csv = (
+        "compound_name,gene_symbol,interaction_type,confidence_score,evidence_source,activity_type,activity_value,activity_units,assay_id,pmid,source_record_id\n"
+        "Curcumin,MMP13,Inhibitor,,ChEMBL,IC50,1.4,uM,ASSAY_1,11111111,REC_1\n"
+        "Quercetin,IKBKB,Inhibitor,,BindingDB,Ki,320,nM,ASSAY_2,22222222,REC_2\n"
+    )
+    r0 = client.post(
+        "/api/datasets/upload/compound_targets",
+        data={"source": "Mixed", "replace_mode": "replace"},
+        files={"file": ("init.csv", initial_csv.encode("utf-8"), "text/csv")},
+    )
+    assert r0.status_code == 200
+    assert r0.json()["imported_rows"] == 2
+
+    # Scoped replace_uploaded for Curcumin must NOT delete Quercetin records
+    cur_only_csv = (
+        "compound_name,gene_symbol,interaction_type,confidence_score,evidence_source,activity_type,activity_value,activity_units,assay_id,pmid,source_record_id\n"
+        "Curcumin,TNF,Inhibitor,,ChEMBL,IC50,2.1,uM,ASSAY_3,33333333,REC_3\n"
+    )
+    r_scoped = client.post(
+        "/api/datasets/upload/compound_targets",
+        data={"source": "ChEMBL", "replace_mode": "replace_uploaded"},
+        files={"file": ("cur_only.csv", cur_only_csv.encode("utf-8"), "text/csv")},
+    )
+    assert r_scoped.status_code == 200
+    assert r_scoped.json()["imported_rows"] == 1
+    assert any("preserved" in w.lower() for w in r_scoped.json()["warnings"])
+
+    cur_targets = client.get("/api/compounds/search?q=Curcumin").json()[0]["associated_targets"]
+    que_targets = client.get("/api/compounds/search?q=Quercetin").json()[0]["associated_targets"]
+    assert len(cur_targets) == 1 and cur_targets[0]["gene_symbol"] == "TNF"
+    assert len(que_targets) == 1 and que_targets[0]["gene_symbol"] == "IKBKB"
+
+    # Scoped replace_uploaded is rejected for other dataset types
+    bad_scope = client.post(
+        "/api/datasets/upload/docking",
+        data={"replace_mode": "replace_uploaded"},
+        files={"file": ("dock.csv", b"compound_name,target_gene,binding_energy\nCurcumin,TNF,-7.5\n", "text/csv")},
+    )
+    assert bad_scope.status_code == 400
+
+    # Safe append: skip exact duplicates (both DB and within-file), but preserve distinct endpoints & assays
+    append_csv = (
+        "compound_name,gene_symbol,interaction_type,confidence_score,evidence_source,activity_type,activity_value,activity_units,assay_id,pmid,source_record_id\n"
+        "Curcumin,TNF,Inhibitor,,ChEMBL,IC50,2.1,uM,ASSAY_3,33333333,REC_3\n"
+        "Curcumin,TNF,Inhibitor,,ChEMBL,Ki,0.85,uM,ASSAY_3B,33333333,REC_4\n"
+        "Curcumin,TNF,Inhibitor,,ChEMBL,IC50,1.9,uM,ASSAY_4,44444444,REC_5\n"
+        "Curcumin,TNF,Inhibitor,,ChEMBL,IC50,1.9,uM,ASSAY_4,44444444,REC_5\n"
+        "Resveratrol,SIRT1,Predicted interaction,0.88,STITCH,,,,,,\n"
+    )
+    r_app = client.post(
+        "/api/datasets/upload/compound_targets",
+        data={"source": "Curated", "replace_mode": "append"},
+        files={"file": ("append.csv", append_csv.encode("utf-8"), "text/csv")},
+    )
+    assert r_app.status_code == 200
+    assert r_app.json()["imported_rows"] == 3
+    assert any("Skipped 2 exact duplicate" in w for w in r_app.json()["warnings"])
+
+    cur_after = client.get("/api/compounds/search?q=Curcumin").json()[0]["associated_targets"]
+    assert len(cur_after) == 3  # Original IC50 (ASSAY_3) + Ki (ASSAY_3B) + distinct IC50 (ASSAY_4)
+
+    # CSV export includes all 11 columns and writes empty string for NULLs
+    csv_resp = client.get("/api/reports/csv/compound_targets")
+    assert csv_resp.status_code == 200
+    assert 'discdocknet_compound_targets.csv' in csv_resp.headers.get("content-disposition", "")
+    parsed_rows = list(csv.DictReader(io.StringIO(csv_resp.text)))
+    assert len(parsed_rows) == 5
+    assert list(parsed_rows[0].keys()) == [
+        "compound_name",
+        "gene_symbol",
+        "interaction_type",
+        "confidence_score",
+        "evidence_source",
+        "activity_type",
+        "activity_value",
+        "activity_units",
+        "assay_id",
+        "pmid",
+        "source_record_id",
+    ]
+    resv_row = next(r for r in parsed_rows if r["compound_name"] == "Resveratrol")
+    assert resv_row["confidence_score"] == "0.88"
+    assert resv_row["activity_type"] == ""
+    assert resv_row["activity_value"] == ""
+    assert resv_row["pmid"] == ""
+
+    # PDF export renders valid PDF containing actual compound-target summary metrics
+    pdf_resp = client.get("/api/reports/pdf")
+    assert pdf_resp.status_code == 200
+    assert pdf_resp.content.startswith(b"%PDF-")
+    extracted_chunks = []
+    for m in re.finditer(rb"stream[\r\n]+(.*?)endstream", pdf_resp.content, flags=re.DOTALL):
+        raw_stream = m.group(1).strip()
+        try:
+            if raw_stream.endswith(b"~>"):
+                raw_stream = base64.a85decode(raw_stream[:-2].strip(), adobe=False)
+            extracted_chunks.append(zlib.decompress(raw_stream).decode("latin-1", errors="ignore"))
+        except Exception:
+            pass
+    pdf_text = "\n".join(extracted_chunks)
+    assert "Compound-Target Associations" in pdf_text
+    assert "4 with experimental activity" in pdf_text
+    assert "ChEMBL" in pdf_text
+    assert "BindingDB" in pdf_text
+    assert "STITCH" in pdf_text

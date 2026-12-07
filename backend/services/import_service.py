@@ -7,14 +7,16 @@ and rejects malformed inputs with explicit error messages.
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import datetime, timezone
-from io import BytesIO
+from io import StringIO
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 from fastapi import HTTPException
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from database import PROJECT_ROOT
@@ -67,12 +69,27 @@ def _save_original_file(dataset_type: str, filename: str, raw_bytes: bytes) -> T
     return stored_filename, stored_path
 
 
+def _decode_tabular_bytes(raw_bytes: bytes) -> str:
+    for encoding in ("utf-8-sig", "cp1252"):
+        try:
+            return raw_bytes.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+    raise HTTPException(
+        status_code=400,
+        detail="Unable to decode uploaded file as UTF-8 or Windows-1252 text.",
+    )
+
+
 def _read_tabular(raw_bytes: bytes, file_format: str) -> pd.DataFrame:
     if not raw_bytes or not raw_bytes.strip():
         raise HTTPException(status_code=400, detail="Uploaded file is empty.")
     sep = "\t" if file_format == "tsv" else ","
     try:
-        df = pd.read_csv(BytesIO(raw_bytes), sep=sep, dtype=str, keep_default_na=False)
+        decoded_text = _decode_tabular_bytes(raw_bytes)
+        df = pd.read_csv(StringIO(decoded_text), sep=sep, dtype=str, keep_default_na=False)
+    except HTTPException:
+        raise
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Failed to parse {file_format.upper()} file: {exc}") from exc
 
@@ -715,6 +732,152 @@ def import_kegg_dataset(
     return upload, len(rows_to_insert), []
 
 
+CONCENTRATION_ACTIVITY_TYPES = {
+    "IC50",
+    "Ki",
+    "Kd",
+    "EC50",
+    "AC50",
+    "GI50",
+    "LC50",
+    "ED50",
+    "Km",
+}
+
+ACTIVITY_TYPE_ALIASES = {
+    "ic50": "IC50",
+    "ic_50": "IC50",
+    "ic-50": "IC50",
+    "ic 50": "IC50",
+    "ki": "Ki",
+    "k_i": "Ki",
+    "k-i": "Ki",
+    "kd": "Kd",
+    "k_d": "Kd",
+    "k-d": "Kd",
+    "ec50": "EC50",
+    "ec_50": "EC50",
+    "ec-50": "EC50",
+    "ec 50": "EC50",
+    "ac50": "AC50",
+    "ac_50": "AC50",
+    "ac-50": "AC50",
+    "gi50": "GI50",
+    "gi_50": "GI50",
+    "gi-50": "GI50",
+    "lc50": "LC50",
+    "lc_50": "LC50",
+    "lc-50": "LC50",
+    "ed50": "ED50",
+    "ed_50": "ED50",
+    "ed-50": "ED50",
+    "km": "Km",
+    "k_m": "Km",
+    "pic50": "pIC50",
+    "pki": "pKi",
+    "pkd": "pKd",
+    "pec50": "pEC50",
+    "pchembl": "pChEMBL",
+    "pchembl_value": "pChEMBL",
+}
+
+
+def _normalize_activity_type(val: Any, row_num: int) -> Optional[str]:
+    text = _parse_str(val, "activity_type", row_num)
+    if text is None:
+        return None
+    canonical = ACTIVITY_TYPE_ALIASES.get(text.strip().lower())
+    return canonical if canonical is not None else text.strip()
+
+
+def _parse_activity_value(val: Any, row_num: int) -> Optional[float]:
+    text = str(val).strip() if val is not None else ""
+    if text == "" or text.lower() in {"na", "nan", "null", "none", "-"}:
+        return None
+    if any(ch in text for ch in ("<", ">", "~", "≈")) or text.startswith("="):
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Row {row_num}: censored or qualifier-prefixed activity measurement '{text}' "
+                "for 'activity_value' is not supported. Supply an exact uncensored numeric value "
+                "without qualifiers such as '>' or '<'."
+            ),
+        )
+    try:
+        parsed = float(text)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Row {row_num}: invalid numeric value '{text}' for 'activity_value'.",
+        ) from exc
+    if not math.isfinite(parsed):
+        raise HTTPException(
+            status_code=400,
+            detail=f"Row {row_num}: non-finite numeric value '{text}' for 'activity_value'.",
+        )
+    return parsed
+
+
+def _normalize_activity_units(val: Any, row_num: int) -> Optional[str]:
+    text = _parse_str(val, "activity_units", row_num)
+    if text is None:
+        return None
+    normalized = text.replace("\u00b5", "u").replace("\u03bc", "u").strip()
+    low = normalized.lower()
+    if low in {"um", "umol/l", "micromolar"}:
+        return "uM"
+    if low in {"nm", "nmol/l", "nanomolar"}:
+        return "nM"
+    if low in {"pm", "pmol/l", "picomolar"}:
+        return "pM"
+    if low in {"fm", "fmol/l", "femtomolar"}:
+        return "fM"
+    if normalized == "mM" or low in {"mmol/l", "millimolar"}:
+        return "mM"
+    if normalized == "M" or low in {"mol/l", "molar"}:
+        return "M"
+    if low == "ug/ml":
+        return "ug/mL"
+    if low == "ug/l":
+        return "ug/L"
+    if low == "mg/ml":
+        return "mg/mL"
+    if low == "ng/ml":
+        return "ng/mL"
+    if low == "pg/ml":
+        return "pg/mL"
+    return normalized
+
+
+def _parse_pmid(val: Any, row_num: int) -> Optional[str]:
+    text = _parse_str(val, "pmid", row_num)
+    if text is None:
+        return None
+    cleaned = re.sub(r"^pmid\s*:\s*", "", text, flags=re.IGNORECASE).strip()
+    return cleaned or None
+
+
+def _compound_target_dedup_key(item: CompoundTarget) -> Tuple[Any, ...]:
+    """Canonical identity key for exact duplicate detection across append imports.
+
+    Distinct endpoints (IC50 vs Ki vs Kd vs EC50), assays, PMIDs, source_record_ids,
+    and evidence sources intentionally remain distinct keys and are never merged.
+    """
+    return (
+        (item.compound_name or "").strip().lower(),
+        (item.gene_symbol or "").strip().upper(),
+        (item.interaction_type or "").strip().lower(),
+        item.confidence_score,
+        (item.evidence_source or "").strip().lower(),
+        (item.activity_type or "").strip(),
+        item.activity_value,
+        (item.activity_units or "").strip(),
+        (item.assay_id or "").strip(),
+        (item.pmid or "").strip(),
+        (item.source_record_id or "").strip(),
+    )
+
+
 def import_compound_target_dataset(
     db: Session,
     filename: str,
@@ -737,6 +900,19 @@ def import_compound_target_dataset(
     opt_cols = {
         "interaction_type": _resolve_column(df, ["interaction_type", "mechanism", "type"]),
         "confidence_score": _resolve_column(df, ["confidence_score", "score", "probability"]),
+        "activity_type": _resolve_column(
+            df, ["activity_type", "standard_type", "endpoint", "measurement_type"]
+        ),
+        "activity_value": _resolve_column(
+            df, ["activity_value", "standard_value", "experimental_value"]
+        ),
+        "activity_units": _resolve_column(df, ["activity_units", "standard_units", "units", "unit"]),
+        "assay_id": _resolve_column(df, ["assay_id", "assay_chembl_id", "bindingdb_assay_id", "aid"]),
+        "pmid": _resolve_column(df, ["pmid", "pubmed_id", "pubmed", "reference_pmid"]),
+        "source_record_id": _resolve_column(
+            df,
+            ["source_record_id", "record_id", "activity_id", "chembl_activity_id", "reactant_set_id"],
+        ),
         "evidence_source": _resolve_column(df, ["evidence_source", "source"]),
     }
 
@@ -749,6 +925,41 @@ def import_compound_target_dataset(
         gene = _parse_str(row[req_map["gene_symbol"]], "gene_symbol", row_num, required=True).upper()
         comp = compounds_by_name.get(comp_name.lower())
         prot = proteins_by_gene.get(gene)
+
+        activity_type = (
+            _normalize_activity_type(row[opt_cols["activity_type"]], row_num)
+            if opt_cols["activity_type"]
+            else None
+        )
+        activity_value = (
+            _parse_activity_value(row[opt_cols["activity_value"]], row_num)
+            if opt_cols["activity_value"]
+            else None
+        )
+        activity_units = (
+            _normalize_activity_units(row[opt_cols["activity_units"]], row_num)
+            if opt_cols["activity_units"]
+            else None
+        )
+
+        if activity_value is not None:
+            if activity_type is None:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Row {row_num}: 'activity_type' (e.g., IC50, Ki, Kd, EC50) is required when 'activity_value' is provided.",
+                )
+            if activity_type in CONCENTRATION_ACTIVITY_TYPES:
+                if activity_units is None:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Row {row_num}: 'activity_units' (e.g., nM, uM) is required for concentration-based endpoint '{activity_type}'.",
+                    )
+                if activity_value <= 0:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Row {row_num}: concentration-based endpoint '{activity_type}' requires a positive 'activity_value' (got {activity_value}).",
+                    )
+
         rows_to_insert.append(
             CompoundTarget(
                 compound_id=comp.id if comp else None,
@@ -761,6 +972,16 @@ def import_compound_target_dataset(
                 confidence_score=_parse_float(row[opt_cols["confidence_score"]], "confidence_score", row_num)
                 if opt_cols["confidence_score"]
                 else None,
+                activity_type=activity_type,
+                activity_value=activity_value,
+                activity_units=activity_units,
+                assay_id=_parse_str(row[opt_cols["assay_id"]], "assay_id", row_num)
+                if opt_cols["assay_id"]
+                else None,
+                pmid=_parse_pmid(row[opt_cols["pmid"]], row_num) if opt_cols["pmid"] else None,
+                source_record_id=_parse_str(row[opt_cols["source_record_id"]], "source_record_id", row_num)
+                if opt_cols["source_record_id"]
+                else None,
                 evidence_source=(
                     _parse_str(row[opt_cols["evidence_source"]], "evidence_source", row_num)
                     if opt_cols["evidence_source"]
@@ -770,19 +991,53 @@ def import_compound_target_dataset(
             )
         )
 
-    stored_filename, stored_path = _save_original_file("compound_targets", filename, raw_bytes)
+    warnings: List[str] = []
+    rows_final: List[CompoundTarget] = rows_to_insert
+
     if replace_mode == "replace":
-        db.query(CompoundTarget).delete()
+        db.query(CompoundTarget).delete(synchronize_session=False)
+    elif replace_mode == "replace_uploaded":
+        matched_ids = {item.compound_id for item in rows_to_insert if item.compound_id is not None}
+        uploaded_names = {item.compound_name.strip().lower() for item in rows_to_insert if item.compound_name}
+        filters = []
+        if matched_ids:
+            filters.append(CompoundTarget.compound_id.in_(matched_ids))
+        if uploaded_names:
+            filters.append(func.lower(CompoundTarget.compound_name).in_(uploaded_names))
+        if filters:
+            removed = db.query(CompoundTarget).filter(or_(*filters)).delete(synchronize_session=False)
+            if removed:
+                warnings.append(
+                    f"Replaced {removed} existing association(s) for {len(uploaded_names)} uploaded compound(s); other compounds preserved."
+                )
+    elif replace_mode == "append":
+        existing_keys = {_compound_target_dedup_key(existing) for existing in db.query(CompoundTarget).all()}
+        deduped_rows: List[CompoundTarget] = []
+        skipped_duplicates = 0
+        for item in rows_to_insert:
+            key = _compound_target_dedup_key(item)
+            if key in existing_keys:
+                skipped_duplicates += 1
+                continue
+            existing_keys.add(key)
+            deduped_rows.append(item)
+        rows_final = deduped_rows
+        if skipped_duplicates:
+            warnings.append(
+                f"Skipped {skipped_duplicates} exact duplicate record(s) during append while preserving existing rows and distinct assays."
+            )
+
+    stored_filename, stored_path = _save_original_file("compound_targets", filename, raw_bytes)
     upload = _create_upload_record(
         db, "compound_targets", filename, stored_filename, stored_path, file_format, source, replace_mode, notes
     )
-    for item in rows_to_insert:
+    for item in rows_final:
         item.dataset_upload_id = upload.id
         db.add(item)
-    upload.row_count = len(rows_to_insert)
+    upload.row_count = len(rows_final)
     db.commit()
     db.refresh(upload)
-    return upload, len(rows_to_insert), []
+    return upload, len(rows_final), warnings[:20]
 
 
 def import_gene_disease_dataset(

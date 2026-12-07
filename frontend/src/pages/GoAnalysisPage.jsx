@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { fetchGOResults } from "../services/api";
 import DatasetUploadPanel from "../components/DatasetUploadPanel";
+import ModuleHeader from "../components/ModuleHeader";
 import { PendingNotice, IntegrityNotice } from "../components/StatusNotices";
 
 const CATEGORY_LABELS = {
@@ -11,7 +12,7 @@ const CATEGORY_LABELS = {
   CC: "Cellular Component (CC)",
 };
 
-export default function GoAnalysisPage() {
+export default function GoAnalysisPage({ onBackDashboard, onOpenWorkspace }) {
   const [data, setData] = useState(null);
   const [category, setCategory] = useState("");
   const [significantOnly, setSignificantOnly] = useState(false);
@@ -47,24 +48,31 @@ export default function GoAnalysisPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">Gene Ontology (GO) Enrichment Analysis</h2>
-        <p className="page-subtitle">
-          Hypergeometric over-representation across Biological Process (BP), Molecular Function (MF), and Cellular Component (CC) using the 14 IVDD targets against the 1,896-gene Open Targets IVDD protein-coding background (BH FDR &lt; 0.05).
-        </p>
-      </div>
+      <ModuleHeader
+        badge="g:Profiler GOSt • Custom 1,896-Gene BG"
+        title="Gene Ontology (GO) Enrichment Analysis"
+        subtitle="Hypergeometric over-representation across Biological Process (BP), Molecular Function (MF), and Cellular Component (CC) using the 14 IVDD targets against the 1,896-gene Open Targets IVDD protein-coding background (BH FDR < 0.05)."
+        guideText="Explore which biological processes, molecular functions, and cellular compartments are enriched beyond the broader IVDD disease background. Toggle Significant only (FDR < 0.05) or switch BP/MF/CC tabs to inspect both significant and non-significant terms."
+        onBackDashboard={onBackDashboard}
+        onOpenWorkspace={onOpenWorkspace}
+      />
 
       <IntegrityNotice message="Statistical Scope & Exploratory Notice: GO enrichment evaluates the 14 curated IVDD targets against the study-matched 1,896-gene IVDD background (domain_scope=custom_annotated). Non-significant terms are retained cleanly; GO:MF and GO:CC yield 0 terms passing FDR < 0.05 against this disease-matched background. Enrichment is exploratory and does not prove causal activity." />
 
-      <DatasetUploadPanel
-        datasetType="go"
-        title="Import GO Enrichment Results (CSV / TSV)"
-        acceptedFormats=".csv,.tsv,.txt"
-        defaultSource="g:Profiler GOSt (custom_annotated)"
-        schemaHint="Required columns: category (BP/MF/CC), term_id, term_name, gene_count, p_value. Optional: fdr, gene_ratio, background_ratio, fold_enrichment, genes."
-        hasData={Boolean(data?.has_data)}
-        onUploaded={() => load(category)}
-      />
+      <details className="upload-drawer" open={Boolean(data && !data.has_data)}>
+        <summary>Dataset Import / Management (Upload or Replace GO CSV/TSV)</summary>
+        <div className="upload-drawer-body">
+          <DatasetUploadPanel
+            datasetType="go"
+            title="Import GO Enrichment Results (CSV / TSV)"
+            acceptedFormats=".csv,.tsv,.txt"
+            defaultSource="g:Profiler GOSt (custom_annotated)"
+            schemaHint="Required columns: category (BP/MF/CC), term_id, term_name, gene_count, p_value. Optional: fdr, gene_ratio, background_ratio, fold_enrichment, genes."
+            hasData={Boolean(data?.has_data)}
+            onUploaded={() => load(category)}
+          />
+        </div>
+      </details>
 
       {error && <div className="notice notice-error">{error}</div>}
 

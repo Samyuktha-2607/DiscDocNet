@@ -5,13 +5,14 @@ import { fetchDatasetUploads, getCsvExportUrl, getPdfExportUrl } from "../servic
 const EXPORT_SECTIONS = [
   { key: "compounds", label: "Compound Information", desc: "Five reference nutraceuticals, CIDs, formulas, SMILES, and Lipinski descriptors." },
   { key: "proteins", label: "Protein Information", desc: "IVDD-associated target protein catalog with gene symbols, UniProt IDs, PDB IDs, and imported scores." },
+  { key: "compound_targets", label: "Compound-Target Associations", desc: "Imported compound-target links with confidence scores, experimental activity (IC50/Ki/Kd/EC50), assay IDs, PMIDs, and source record IDs." },
   { key: "docking", label: "Molecular Docking Results", desc: "Imported AutoDock 4.2.6 binding energies, RMSDs, Ki values, and H-bond residues." },
   { key: "hub_genes", label: "Hub Gene Results", desc: "Imported Cytoscape / cytoHubba hub gene rankings and centrality scores." },
   { key: "go", label: "Gene Ontology (GO) Analysis", desc: "Imported Biological Process, Molecular Function, and Cellular Component terms." },
   { key: "kegg", label: "KEGG Pathway Analysis", desc: "Imported KEGG pathway enrichment statistics and gene lists." },
 ];
 
-export default function ReportsPage() {
+export default function ReportsPage({ embedded = false }) {
   const [uploads, setUploads] = useState([]);
   const [error, setError] = useState("");
 
@@ -23,12 +24,14 @@ export default function ReportsPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">Research Reports &amp; Dataset Provenance</h2>
-        <p className="page-subtitle">
-          Export structured CSV datasets for each module or generate a compiled PDF research summary reflecting verified database contents.
-        </p>
-      </div>
+      {!embedded && (
+        <div className="page-header">
+          <h2 className="page-title">Research Reports &amp; Dataset Provenance</h2>
+          <p className="page-subtitle">
+            Export structured CSV datasets for each module or generate a compiled PDF research summary reflecting verified database contents.
+          </p>
+        </div>
+      )}
 
       {error && <div className="notice notice-error">{error}</div>}
 

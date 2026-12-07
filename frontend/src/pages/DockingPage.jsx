@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { fetchDocking } from "../services/api";
 import DatasetUploadPanel from "../components/DatasetUploadPanel";
+import ModuleHeader from "../components/ModuleHeader";
 import { PendingNotice, IntegrityNotice } from "../components/StatusNotices";
 
 const STATUS_BADGE = {
@@ -10,7 +11,7 @@ const STATUS_BADGE = {
   incomplete: { cls: "badge badge-amber", label: "Incomplete" },
 };
 
-export default function DockingPage() {
+export default function DockingPage({ onBackDashboard, onOpenWorkspace }) {
   const [data, setData] = useState(null);
   const [compoundFilter, setCompoundFilter] = useState("");
   const [proteinFilter, setProteinFilter] = useState("");
@@ -40,24 +41,31 @@ export default function DockingPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">Molecular Docking Results (AutoDock 4.2.6)</h2>
-        <p className="page-subtitle">
-          Organizes and visualizes imported molecular docking scores, Ki estimates, cluster RMSDs, hydrogen-bond residues, and ligand-receptor interactions.
-        </p>
-      </div>
+      <ModuleHeader
+        badge="AutoDock 4.2.6 • 25 Validated Pairs"
+        title="Molecular Docking Results (AutoDock 4.2.6)"
+        subtitle="Predicted binding energies, estimated inhibition constants (Ki), hydrogen bonds, and 3D pocket interaction summaries across the 5 positive-control-validated targets."
+        guideText="More negative binding energies (kcal/mol) indicate stronger predicted scoring-function affinity within the same receptor pocket. Filter by compound or target gene to inspect H-bonds, metal/cofactor contacts, and LGA cluster convergence."
+        onBackDashboard={onBackDashboard}
+        onOpenWorkspace={onOpenWorkspace}
+      />
 
       <IntegrityNotice message="Computational Prediction Notice: Docking scores are predicted binding energies, not experimentally measured affinities. Do not compare scores across different target proteins as directly equivalent affinities, and do not interpret docking scores alone as proof of inhibition or clinical efficacy." />
 
-      <DatasetUploadPanel
-        datasetType="docking"
-        title="Import Molecular Docking Dataset (CSV / TSV)"
-        acceptedFormats=".csv,.tsv,.txt"
-        defaultSource="AutoDock 4.2.6"
-        schemaHint="Required columns: compound_name, target_gene, binding_energy. Optional: pdb_id, docking_software, rmsd, inhibition_constant_ki, hydrogen_bonds, interacting_residues, interaction_details, status."
-        hasData={Boolean(data?.docking_performed)}
-        onUploaded={() => load(compoundFilter, proteinFilter)}
-      />
+      <details className="upload-drawer" open={Boolean(data && !data.docking_performed)}>
+        <summary>Dataset Import / Management (Upload or Replace Docking CSV/TSV)</summary>
+        <div className="upload-drawer-body">
+          <DatasetUploadPanel
+            datasetType="docking"
+            title="Import Molecular Docking Dataset (CSV / TSV)"
+            acceptedFormats=".csv,.tsv,.txt"
+            defaultSource="AutoDock 4.2.6"
+            schemaHint="Required columns: compound_name, target_gene, binding_energy. Optional: pdb_id, docking_software, rmsd, inhibition_constant_ki, hydrogen_bonds, interacting_residues, interaction_details, status."
+            hasData={Boolean(data?.docking_performed)}
+            onUploaded={() => load(compoundFilter, proteinFilter)}
+          />
+        </div>
+      </details>
 
       {error && <div className="notice notice-error">{error}</div>}
 

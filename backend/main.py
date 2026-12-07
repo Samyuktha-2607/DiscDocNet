@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from init_db import init_database
-from routes import compounds, docking, network, enrichment, system_routes
+from routes import assistant, compounds, docking, network, enrichment, system_routes
 from services.sdf_parser import RDKIT_AVAILABLE
 
 
@@ -47,6 +47,7 @@ app.include_router(proteins.router)
 app.include_router(network.router)
 app.include_router(enrichment.router)
 app.include_router(system_routes.router)
+app.include_router(assistant.router)
 
 
 @app.get("/api/health", tags=["System"], summary="Health check endpoint")

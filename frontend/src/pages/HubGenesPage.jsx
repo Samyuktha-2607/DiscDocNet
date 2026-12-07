@@ -2,9 +2,10 @@ import React, { useEffect, useState } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { fetchHubGenes } from "../services/api";
 import DatasetUploadPanel from "../components/DatasetUploadPanel";
+import ModuleHeader from "../components/ModuleHeader";
 import { PendingNotice, IntegrityNotice } from "../components/StatusNotices";
 
-export default function HubGenesPage() {
+export default function HubGenesPage({ onBackDashboard, onOpenWorkspace }) {
   const [data, setData] = useState(null);
   const [algorithm, setAlgorithm] = useState("Consensus");
   const [error, setError] = useState("");
@@ -35,24 +36,31 @@ export default function HubGenesPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">Hub Gene Analysis (Cytoscape &amp; cytoHubba)</h2>
-        <p className="page-subtitle">
-          Displays ranked hub proteins computed via cytoHubba-compatible topological centrality algorithms (Consensus, MCC, Degree, Betweenness, Closeness).
-        </p>
-      </div>
+      <ModuleHeader
+        badge="cytoHubba Centralities • 5 Algorithms"
+        title="Hub Gene Analysis"
+        subtitle="Multi-method topological ranking of the 14 human IVDD targets using Consensus, Maximum Clique Centrality (MCC), Degree, Betweenness, and Closeness."
+        guideText="Switch between Consensus, MCC, Degree, Betweenness, and Closeness to inspect how consistently central nodes (IL1B, IL6, TNF, SIRT1, MMP13) rank across distinct graph centrality definitions."
+        onBackDashboard={onBackDashboard}
+        onOpenWorkspace={onOpenWorkspace}
+      />
 
       <IntegrityNotice message="Topological Interpretation Notice: High centrality rankings reflect connectivity within the curated 14-gene STRING v12 network (where text-mining contributes to all 69 edges). High hub rank prioritizes candidates for study; it does not prove experimental causality or clinical target validity." />
 
-      <DatasetUploadPanel
-        datasetType="hub_genes"
-        title="Import cytoHubba Hub Gene Rankings (CSV / TSV)"
-        acceptedFormats=".csv,.tsv,.txt"
-        defaultSource="Cytoscape cytoHubba"
-        schemaHint="Required columns: gene_symbol (or name/node), ranking (or rank), centrality_score (or score/mcc). Optional: protein_name, algorithm, degree, betweenness, closeness."
-        hasData={Boolean(data?.has_data)}
-        onUploaded={() => load(algorithm)}
-      />
+      <details className="upload-drawer" open={Boolean(data && !data.has_data)}>
+        <summary>Dataset Import / Management (cytoHubba Hub Gene CSV/TSV)</summary>
+        <div className="upload-drawer-body">
+          <DatasetUploadPanel
+            datasetType="hub_genes"
+            title="Import cytoHubba Hub Gene Rankings (CSV / TSV)"
+            acceptedFormats=".csv,.tsv,.txt"
+            defaultSource="Cytoscape cytoHubba"
+            schemaHint="Required columns: gene_symbol (or name/node), ranking (or rank), centrality_score (or score/mcc). Optional: protein_name, algorithm, degree, betweenness, closeness."
+            hasData={Boolean(data?.has_data)}
+            onUploaded={() => load(algorithm)}
+          />
+        </div>
+      </details>
 
       {error && <div className="notice notice-error">{error}</div>}
 

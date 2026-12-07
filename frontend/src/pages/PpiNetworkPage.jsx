@@ -2,10 +2,11 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Network } from "lucide-react";
 import { fetchPPINetwork } from "../services/api";
 import DatasetUploadPanel from "../components/DatasetUploadPanel";
+import ModuleHeader from "../components/ModuleHeader";
 import PpiGraph from "../components/PpiGraph";
 import { PendingNotice, IntegrityNotice } from "../components/StatusNotices";
 
-export default function PpiNetworkPage() {
+export default function PpiNetworkPage({ onBackDashboard, onOpenWorkspace }) {
   const [network, setNetwork] = useState(null);
   const [minScore, setMinScore] = useState("");
   const [experimentalOnly, setExperimentalOnly] = useState(false);
@@ -38,28 +39,34 @@ export default function PpiNetworkPage() {
 
   return (
     <div>
-      <div className="page-header">
-        <h2 className="page-title">Protein-Protein Interaction (PPI) Network Analysis</h2>
-        <p className="page-subtitle">
-          Interactive Cytoscape.js network explorer supporting STRING TSV/CSV exports and JSON network graphs.
-          Zoom, pan, and click any protein node to inspect its connected interactors and evidence channels.
-        </p>
-      </div>
+      <ModuleHeader
+        badge="STRING v12 • 14 Nodes / 69 Edges"
+        title="Protein–Protein Interaction (PPI) Network"
+        subtitle="Interactive Cytoscape.js network explorer distinguishing experimentally supported interactions (solid teal) from predicted/text-mining associations (dashed gray)."
+        guideText="Click any protein node to inspect its degree, Top-5 hub status, and directly connected neighbors. Toggle Experimental Only or raise the minimum STRING combined score to focus on high-confidence physical/assay evidence."
+        onBackDashboard={onBackDashboard}
+        onOpenWorkspace={onOpenWorkspace}
+      />
 
       <IntegrityNotice message="Evidence Channel Notice: STRING v12 combined scores aggregate experimental assays (escore), curated databases (dscore), co-expression (ascore), and literature text-mining (tscore). Predicted edges without experimental support (escore = 0) represent computational/co-citation associations rather than confirmed direct physical binding." />
 
-      <DatasetUploadPanel
-        datasetType="ppi"
-        title="Import STRING / Cytoscape PPI Network (CSV, TSV, or JSON)"
-        acceptedFormats=".csv,.tsv,.txt,.json"
-        defaultSource="STRING v12"
-        schemaHint="CSV/TSV columns: protein_a (or #node1), protein_b (or node2), optional combined_score. JSON: { edges: [{ protein_a, protein_b, combined_score }] }."
-        hasData={Boolean(network?.has_data)}
-        onUploaded={() => {
-          setSelectedNode(null);
-          load(minScore);
-        }}
-      />
+      <details className="upload-drawer" open={Boolean(network && !network.has_data)}>
+        <summary>Dataset Import / Management (STRING / Cytoscape PPI Upload)</summary>
+        <div className="upload-drawer-body">
+          <DatasetUploadPanel
+            datasetType="ppi"
+            title="Import STRING / Cytoscape PPI Network (CSV, TSV, or JSON)"
+            acceptedFormats=".csv,.tsv,.txt,.json"
+            defaultSource="STRING v12"
+            schemaHint="CSV/TSV columns: protein_a (or #node1), protein_b (or node2), optional combined_score. JSON: { edges: [{ protein_a, protein_b, combined_score }] }."
+            hasData={Boolean(network?.has_data)}
+            onUploaded={() => {
+              setSelectedNode(null);
+              load(minScore);
+            }}
+          />
+        </div>
+      </details>
 
       {error && <div className="notice notice-error">{error}</div>}
 

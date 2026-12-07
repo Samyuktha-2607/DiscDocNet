@@ -117,3 +117,18 @@ export function getCsvExportUrl(section) {
 export function getPdfExportUrl() {
   return `${API_BASE}/reports/pdf`;
 }
+
+
+export async function fetchAssistantStatus() {
+  const res = await fetch(`${API_BASE}/assistant/status`);
+  return handleResponse(res);
+}
+
+export async function sendAssistantMessage(message, history = []) {
+  const res = await fetch(`${API_BASE}/assistant/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message, history }),
+  });
+  return handleResponse(res);
+}

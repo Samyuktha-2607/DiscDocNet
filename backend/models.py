@@ -100,6 +100,12 @@ class CompoundTarget(Base):
     gene_symbol = Column(String(64), nullable=False, index=True)
     interaction_type = Column(String(128), nullable=True)
     confidence_score = Column(Float, nullable=True)
+    activity_type = Column(String(32), nullable=True, index=True)
+    activity_value = Column(Float, nullable=True)
+    activity_units = Column(String(32), nullable=True)
+    assay_id = Column(String(64), nullable=True, index=True)
+    pmid = Column(String(32), nullable=True, index=True)
+    source_record_id = Column(String(128), nullable=True, index=True)
     evidence_source = Column(String(255), nullable=False, default="Imported")
     dataset_upload_id = Column(Integer, ForeignKey("dataset_uploads.id"), nullable=True)
 

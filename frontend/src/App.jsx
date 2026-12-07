@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   FlaskConical,
@@ -8,10 +8,12 @@ import {
   Award,
   GitBranch,
   Route,
+  Database,
   Search,
-  FileText,
   Menu,
+  Bot,
 } from "lucide-react";
+import LandingPage from "./pages/LandingPage";
 import DashboardPage from "./pages/DashboardPage";
 import CompoundsPage from "./pages/CompoundsPage";
 import ProteinsPage from "./pages/ProteinsPage";
@@ -20,62 +22,119 @@ import PpiNetworkPage from "./pages/PpiNetworkPage";
 import HubGenesPage from "./pages/HubGenesPage";
 import GoAnalysisPage from "./pages/GoAnalysisPage";
 import KeggAnalysisPage from "./pages/KeggAnalysisPage";
+import DataWorkspacePage from "./pages/DataWorkspacePage";
 import SearchPage from "./pages/SearchPage";
 import ReportsPage from "./pages/ReportsPage";
+import AssistantPage from "./pages/AssistantPage";
 
 const NAV_ITEMS = [
-  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, section: "Overview" },
-  { id: "compounds", label: "Compound Explorer", icon: FlaskConical, section: "Reference Catalog" },
-  { id: "proteins", label: "Protein Explorer", icon: Dna, section: "Reference Catalog" },
-  { id: "docking", label: "Molecular Docking", icon: Activity, section: "Analysis Modules" },
-  { id: "ppi", label: "PPI Network (Cytoscape)", icon: Network, section: "Analysis Modules" },
-  { id: "hubs", label: "Hub Gene Analysis", icon: Award, section: "Analysis Modules" },
-  { id: "go", label: "Gene Ontology (GO)", icon: GitBranch, section: "Analysis Modules" },
-  { id: "kegg", label: "KEGG Pathways", icon: Route, section: "Analysis Modules" },
-  { id: "search", label: "Global Search", icon: Search, section: "Tools & Exports" },
-  { id: "reports", label: "Reports & Datasets", icon: FileText, section: "Tools & Exports" },
+  { id: "dashboard", label: "Research Dashboard", icon: LayoutDashboard, section: "Overview" },
+  { id: "assistant", label: "Research Assistant", icon: Bot, section: "Overview" },
+  { id: "compounds", label: "Compound Explorer", icon: FlaskConical, section: "Research Modules" },
+  { id: "proteins", label: "Protein Targets", icon: Dna, section: "Research Modules" },
+  { id: "docking", label: "Molecular Docking", icon: Activity, section: "Research Modules" },
+  { id: "ppi", label: "PPI Network", icon: Network, section: "Research Modules" },
+  { id: "hubs", label: "Hub Gene Analysis", icon: Award, section: "Research Modules" },
+  { id: "go", label: "GO Enrichment", icon: GitBranch, section: "Research Modules" },
+  { id: "kegg", label: "KEGG Pathways", icon: Route, section: "Research Modules" },
+  { id: "workspace", label: "Data Workspace", icon: Database, section: "Data Management" },
 ];
 
+const VALID_VIEWS = new Set([
+  "landing",
+  "dashboard",
+  "compounds",
+  "proteins",
+  "docking",
+  "ppi",
+  "hubs",
+  "go",
+  "kegg",
+  "workspace",
+  "search",
+  "reports",
+  "assistant",
+]);
+
+function readInitialView() {
+  const hash = window.location.hash.replace(/^#\/?/, "").trim();
+  return VALID_VIEWS.has(hash) ? hash : "landing";
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState(readInitialView);
   const [globalQuery, setGlobalQuery] = useState("");
   const [submittedSearch, setSubmittedSearch] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    function onHashChange() {
+      const next = readInitialView();
+      setActiveTab(next);
+    }
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  function navigateTo(tab) {
+    const target = VALID_VIEWS.has(tab) ? tab : "dashboard";
+    setActiveTab(target);
+    setMobileOpen(false);
+    if (window.location.hash !== `#/${target}`) {
+      window.location.hash = `#/${target}`;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   function handleQuickSearch(e) {
     e.preventDefault();
     if (!globalQuery.trim()) return;
     setSubmittedSearch(globalQuery.trim());
-    setActiveTab("search");
+    navigateTo("workspace");
   }
 
-  const sections = ["Overview", "Reference Catalog", "Analysis Modules", "Tools & Exports"];
+  if (activeTab === "landing") {
+    return (
+      <LandingPage
+        onStartExploring={() => navigateTo("dashboard")}
+        onOpenWorkspace={() => navigateTo("workspace")}
+        onNavigateModule={(mod) => navigateTo(mod)}
+      />
+    );
+  }
+
+  const sections = ["Overview", "Research Modules", "Data Management"];
 
   return (
     <div className="app-shell">
       <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
-        <div className="brand">
+        <button
+          type="button"
+          className="brand brand-btn"
+          onClick={() => navigateTo("landing")}
+          title="Return to Landing Overview"
+        >
           <div className="brand-badge">DN</div>
-          <div>
+          <div style={{ textAlign: "left" }}>
             <h1>DiscDockNet</h1>
             <span>IVDD Docking &amp; Network Biology</span>
           </div>
-        </div>
+        </button>
 
         {sections.map((sec) => (
           <div key={sec}>
             <div className="nav-section-label">{sec}</div>
             {NAV_ITEMS.filter((item) => item.section === sec).map((item) => {
               const Icon = item.icon;
+              const isActive =
+                activeTab === item.id ||
+                (item.id === "workspace" && (activeTab === "search" || activeTab === "reports"));
               return (
                 <button
                   key={item.id}
                   type="button"
-                  className={`nav-btn ${activeTab === item.id ? "active" : ""}`}
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    setMobileOpen(false);
-                  }}
+                  className={`nav-btn ${isActive ? "active" : ""}`}
+                  onClick={() => navigateTo(item.id)}
                 >
                   <Icon size={17} />
                   <span>{item.label}</span>
@@ -87,7 +146,7 @@ export default function App() {
 
         <div className="sidebar-footer">
           <strong>DiscDockNet v1.0</strong>
-          <div>AutoDock 4.2.6 &bull; STRING &bull; cytoHubba &bull; GO &amp; KEGG</div>
+          <div>AutoDock 4.2.6 &bull; STRING v12 &bull; cytoHubba &bull; GO &amp; KEGG</div>
         </div>
       </aside>
 
@@ -107,28 +166,75 @@ export default function App() {
               <input
                 value={globalQuery}
                 onChange={(e) => setGlobalQuery(e.target.value)}
-                placeholder="Global search: compound, gene symbol (e.g. MMP13), or PDB ID..."
+                placeholder="Global search in Data Workspace: compound, gene symbol (e.g. MMP13), or PDB ID..."
               />
             </form>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
             <span className="badge badge-navy">5 Nutraceuticals</span>
             <span className="badge badge-teal">14 IVDD Targets</span>
           </div>
         </header>
 
         <main className="content-wrap">
-          {activeTab === "dashboard" && <DashboardPage onNavigate={setActiveTab} />}
-          {activeTab === "compounds" && <CompoundsPage />}
-          {activeTab === "proteins" && <ProteinsPage />}
-          {activeTab === "docking" && <DockingPage />}
-          {activeTab === "ppi" && <PpiNetworkPage />}
-          {activeTab === "hubs" && <HubGenesPage />}
-          {activeTab === "go" && <GoAnalysisPage />}
-          {activeTab === "kegg" && <KeggAnalysisPage />}
+          {activeTab === "dashboard" && <DashboardPage onNavigate={navigateTo} />}
+          {activeTab === "compounds" && (
+            <CompoundsPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "proteins" && (
+            <ProteinsPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "docking" && (
+            <DockingPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "ppi" && (
+            <PpiNetworkPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "hubs" && (
+            <HubGenesPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "go" && (
+            <GoAnalysisPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "kegg" && (
+            <KeggAnalysisPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
+          {activeTab === "workspace" && (
+            <DataWorkspacePage
+              initialSearch={submittedSearch}
+              onBackDashboard={() => navigateTo("dashboard")}
+            />
+          )}
           {activeTab === "search" && <SearchPage initialQuery={submittedSearch} />}
           {activeTab === "reports" && <ReportsPage />}
+          {activeTab === "assistant" && (
+            <AssistantPage
+              onBackDashboard={() => navigateTo("dashboard")}
+              onOpenWorkspace={() => navigateTo("workspace")}
+            />
+          )}
         </main>
       </div>
     </div>
