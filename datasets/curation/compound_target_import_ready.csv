@@ -1,0 +1,5 @@
+compound_name,gene_symbol,interaction_type,confidence_score,evidence_source,activity_type,activity_value,activity_units,assay_id,pmid,source_record_id
+Quercetin,MMP13,Enzyme inhibition (human recombinant catalytic domain),,ChEMBL,IC50,8460.0,nM,CHEMBL2051217,22658537,ChEMBL activity_id=10950095; molecule=CHEMBL50; PubChem AID=670315
+Resveratrol,SIRT1,Allosteric activation (label-free mass spectrometry),,ChEMBL,EC50,46200.0,nM,CHEMBL933817,18046409,ChEMBL activity_id=2150772; molecule=CHEMBL165; PubChem AID=331040
+Resveratrol,SIRT1,Allosteric activation (fluorometric ac-RHKKac-AMC assay),,ChEMBL,EC50,23600.0,nM,CHEMBL2343194,23316803,ChEMBL activity_id=12683403; molecule=CHEMBL165; PubChem AID=735925
+Curcumin,STAT3,"Direct covalent binding (Cys251/Cys259, LC-MS/MS and pull-down)",,PubMed Central (PMC5913338),,,,,29686295,PMC5913338; PMID=29686295
