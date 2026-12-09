@@ -1,0 +1,63 @@
+USER    Run = 42
+USER    DPF = Resveratrol_SIRT1_4I5I.dpf
+USER  
+USER    Estimated Free Energy of Binding    =   -7.34 kcal/mol  [=(1)+(2)+(3)-(4)]
+USER    Estimated Inhibition Constant, Ki   =    4.19 uM (micromolar)  [Temperature = 298.15 K]
+USER    
+USER    (1) Final Intermolecular Energy     =   -8.83 kcal/mol
+USER        vdW + Hbond + desolv Energy     =   -8.49 kcal/mol
+USER        Electrostatic Energy            =   -0.34 kcal/mol
+USER    (2) Final Total Internal Energy     =   -0.22 kcal/mol
+USER    (3) Torsional Free Energy           =   +1.49 kcal/mol
+USER    (4) Unbound System's Energy  [=(2)] =   -0.22 kcal/mol
+USER    
+USER    
+USER    NEWDPF move Resveratrol_445154.pdbqt
+USER    NEWDPF about -0.149000 -0.085000 0.019000
+USER    NEWDPF tran0 40.238018 -22.598811 15.452211
+USER    NEWDPF quaternion0 0.674884 0.312771 0.337355 0.576972
+USER    NEWDPF axisangle0 0.826291 0.382940 0.413039 109.524341
+USER    NEWDPF quat0 0.826291 0.382940 0.413039 109.524341
+USER    NEWDPF dihe0 135.68 75.40 -72.63 117.81 -0.88 
+USER  keepresnum = 1 
+USER  
+REMARK SMILES Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1
+REMARK SMILES IDX 7 1 6 2 8 3 10 4 9 5 12 6 13 7 15 8 11 9 14 11 5 13 4 14
+REMARK SMILES IDX 16 15 3 16 17 17 2 18 1 19
+REMARK H PARENT 11 10 14 12 1 20
+USER                              x       y       z     vdW  Elec       q    Type
+USER                           _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C   UNL     1      39.850 -22.494  15.566 -0.63 -0.00    +0.009 C 
+ATOM      2  C   UNL     1      41.149 -22.782  15.813 -0.54 -0.00    +0.009 C 
+ENDROOT
+BRANCH   1   3
+ATOM      3  C   UNL     1      39.190 -22.603  14.253 -0.56 +0.01    -0.018 A 
+ATOM      4  C   UNL     1      37.185 -22.809  12.951 -0.60 -0.05    +0.119 A 
+ATOM      5  C   UNL     1      37.810 -22.707  14.194 -0.52 -0.02    +0.054 A 
+ATOM      6  C   UNL     1      37.949 -22.805  11.784 -0.45 -0.04    +0.092 A 
+ATOM      7  C   UNL     1      39.338 -22.699  11.861 -0.49 -0.05    +0.119 A 
+ATOM      8  C   UNL     1      39.963 -22.598  13.104 -0.48 -0.02    +0.054 A 
+BRANCH   4   9
+ATOM      9  O   UNL     1      35.830 -22.912  12.876 -0.26 +0.16    -0.508 OA
+ATOM     10  H   UNL     1      35.507 -22.323  12.173 -0.23 -0.16    +0.293 HD
+ENDBRANCH   4   9
+BRANCH   7  11
+ATOM     11  O   UNL     1      40.084 -22.694  10.721 -0.15 +0.31    -0.508 OA
+ATOM     12  H   UNL     1      39.997 -21.826  10.292 -0.34 -0.34    +0.293 HD
+ENDBRANCH   7  11
+ENDBRANCH   1   3
+BRANCH   2  13
+ATOM     13  C   UNL     1      41.806 -22.656  17.105 -0.45 +0.01    -0.025 A 
+ATOM     14  C   UNL     1      41.962 -23.776  17.920 -0.53 -0.00    +0.012 A 
+ATOM     15  C   UNL     1      42.279 -21.414  17.528 -0.37 -0.00    +0.012 A 
+ATOM     16  C   UNL     1      42.592 -23.655  19.159 -0.47 -0.01    +0.047 A 
+ATOM     17  C   UNL     1      42.909 -21.293  18.766 -0.46 -0.00    +0.047 A 
+ATOM     18  C   UNL     1      43.066 -22.413  19.582 -0.49 -0.01    +0.115 A 
+BRANCH  18  19
+ATOM     19  O   UNL     1      43.679 -22.294  20.791 -0.24 +0.10    -0.508 OA
+ATOM     20  H   UNL     1      43.010 -22.369  21.492 -0.25 -0.19    +0.293 HD
+ENDBRANCH  18  19
+ENDBRANCH   2  13
+TORSDOF 5
+TER

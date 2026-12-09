@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1150" viewBox="0 0 1900 1150" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1900" height="1150" fill="#F8FAFC"/>
+<text x="50" y="54" font-size="28" font-weight="700" fill="#0F2942">GO Biological Process (BP) Enrichment — Top 20 Terms</text>
+<text x="50" y="88" font-size="16" fill="#475569">Primary Foreground: 14 IVDD targets (14/14 annotated) | Background: 1,865/1,896 IVDD protein-coding genes | 546/2,360 terms FDR < 0.05</text>
+<rect x="40" y="110" width="1820" height="1005" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<line x1="680.0" y1="155" x2="680.0" y2="1040" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="680.0" y="1066" text-anchor="middle" font-size="14" fill="#475569">0.24</text>
+<line x1="848.0" y1="155" x2="848.0" y2="1040" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="848.0" y="1066" text-anchor="middle" font-size="14" fill="#475569">0.33</text>
+<line x1="1016.0" y1="155" x2="1016.0" y2="1040" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1016.0" y="1066" text-anchor="middle" font-size="14" fill="#475569">0.42</text>
+<line x1="1184.0" y1="155" x2="1184.0" y2="1040" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1184.0" y="1066" text-anchor="middle" font-size="14" fill="#475569">0.51</text>
+<line x1="1352.0" y1="155" x2="1352.0" y2="1040" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1352.0" y="1066" text-anchor="middle" font-size="14" fill="#475569">0.60</text>
+<line x1="1520.0" y1="155" x2="1520.0" y2="1040" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1520.0" y="1066" text-anchor="middle" font-size="14" fill="#475569">0.69</text>
+<text x="1100.0" y="1096" text-anchor="middle" font-size="16" font-weight="700" fill="#0F2942">GeneRatio (k / Annotated Query Size)</text>
+<line x1="680" y1="177.1" x2="1520" y2="177.1" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="182.1" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">regulation of miRNA transcription (GO:1902893)</text>
+<circle cx="903.1" cy="177.1" r="10.8" fill="#0D9488" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="181.1" font-size="12" fill="#475569">k=5, FDR=2.71e-03</text>
+<line x1="680" y1="221.4" x2="1520" y2="221.4" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="226.4" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">miRNA transcription (GO:0061614)</text>
+<circle cx="903.1" cy="221.4" r="10.8" fill="#0D9488" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="225.4" font-size="12" fill="#475569">k=5, FDR=2.71e-03</text>
+<line x1="680" y1="265.6" x2="1520" y2="265.6" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="270.6" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">production of molecular mediator of immune re... (GO:0002440)</text>
+<circle cx="1034.4" cy="265.6" r="13.6" fill="#0D9488" stroke="#0F172A" stroke-width="1.8"/>
+<text x="1056.0" y="269.6" font-size="12" fill="#475569">k=6, FDR=2.71e-03</text>
+<line x1="680" y1="309.9" x2="1520" y2="309.9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="314.9" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">positive regulation of adaptive immune response (GO:0002821)</text>
+<circle cx="903.1" cy="309.9" r="10.8" fill="#0D918A" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="313.9" font-size="12" fill="#475569">k=5, FDR=2.62e-03</text>
+<line x1="680" y1="354.1" x2="1520" y2="354.1" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="359.1" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">negative regulation of lipid metabolic process (GO:0045833)</text>
+<circle cx="771.9" cy="354.1" r="8.0" fill="#0E8B91" stroke="#0F172A" stroke-width="1.8"/>
+<text x="787.9" y="358.1" font-size="12" fill="#475569">k=4, FDR=2.40e-03</text>
+<line x1="680" y1="398.4" x2="1520" y2="398.4" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="403.4" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">multicellular organismal-level homeostasis (GO:0048871)</text>
+<circle cx="1428.1" cy="398.4" r="22.0" fill="#0E8B91" stroke="#0F172A" stroke-width="1.8"/>
+<text x="1458.1" y="402.4" font-size="12" fill="#475569">k=9, FDR=2.40e-03</text>
+<line x1="680" y1="442.6" x2="1520" y2="442.6" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="447.6" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">production of molecular mediator involved in ... (GO:0002532)</text>
+<circle cx="903.1" cy="442.6" r="10.8" fill="#1473AD" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="446.6" font-size="12" fill="#475569">k=5, FDR=1.67e-03</text>
+<line x1="680" y1="486.9" x2="1520" y2="486.9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="491.9" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">regulation of vascular endothelial growth fac... (GO:0010574)</text>
+<circle cx="771.9" cy="486.9" r="8.0" fill="#1471AF" stroke="#0F172A" stroke-width="1.8"/>
+<text x="787.9" y="490.9" font-size="12" fill="#475569">k=4, FDR=1.64e-03</text>
+<line x1="680" y1="531.1" x2="1520" y2="531.1" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="536.1" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">cellular response to interleukin-1 (GO:0071347)</text>
+<circle cx="903.1" cy="531.1" r="10.8" fill="#1471AF" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="535.1" font-size="12" fill="#475569">k=5, FDR=1.64e-03</text>
+<line x1="680" y1="575.4" x2="1520" y2="575.4" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="580.4" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">inflammatory response to wounding (GO:0090594)</text>
+<circle cx="771.9" cy="575.4" r="8.0" fill="#195EC4" stroke="#0F172A" stroke-width="1.8"/>
+<text x="787.9" y="579.4" font-size="12" fill="#475569">k=4, FDR=1.23e-03</text>
+<line x1="680" y1="619.6" x2="1520" y2="619.6" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="624.6" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">positive regulation of vascular endothelial g... (GO:0010575)</text>
+<circle cx="771.9" cy="619.6" r="8.0" fill="#195EC4" stroke="#0F172A" stroke-width="1.8"/>
+<text x="787.9" y="623.6" font-size="12" fill="#475569">k=4, FDR=1.23e-03</text>
+<line x1="680" y1="663.9" x2="1520" y2="663.9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="668.9" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">astrocyte differentiation (GO:0048708)</text>
+<circle cx="903.1" cy="663.9" r="10.8" fill="#195EC4" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="667.9" font-size="12" fill="#475569">k=5, FDR=1.23e-03</text>
+<line x1="680" y1="708.1" x2="1520" y2="708.1" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="713.1" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">defense response to Gram-positive bacterium (GO:0050830)</text>
+<circle cx="903.1" cy="708.1" r="10.8" fill="#3D41B8" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="712.1" font-size="12" fill="#475569">k=5, FDR=7.81e-04</text>
+<line x1="680" y1="752.4" x2="1520" y2="752.4" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="757.4" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">positive regulation of cytokine production in... (GO:1900017)</text>
+<circle cx="771.9" cy="752.4" r="8.0" fill="#3D41B8" stroke="#0F172A" stroke-width="1.8"/>
+<text x="787.9" y="756.4" font-size="12" fill="#475569">k=4, FDR=7.81e-04</text>
+<line x1="680" y1="796.6" x2="1520" y2="796.6" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="801.6" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">regulation of cytokine production involved in... (GO:1900015)</text>
+<circle cx="903.1" cy="796.6" r="10.8" fill="#3D41B8" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="800.6" font-size="12" fill="#475569">k=5, FDR=7.81e-04</text>
+<line x1="680" y1="840.9" x2="1520" y2="840.9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="845.9" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">cytokine production involved in inflammatory ... (GO:0002534)</text>
+<circle cx="903.1" cy="840.9" r="10.8" fill="#3D41B8" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="844.9" font-size="12" fill="#475569">k=5, FDR=7.81e-04</text>
+<line x1="680" y1="885.1" x2="1520" y2="885.1" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="890.1" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">external encapsulating structure organization (GO:0045229)</text>
+<circle cx="1296.9" cy="885.1" r="19.2" fill="#BE123C" stroke="#0F172A" stroke-width="1.8"/>
+<text x="1324.1" y="889.1" font-size="12" fill="#475569">k=8, FDR=3.41e-04</text>
+<line x1="680" y1="929.4" x2="1520" y2="929.4" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="934.4" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">extracellular structure organization (GO:0043062)</text>
+<circle cx="1296.9" cy="929.4" r="19.2" fill="#BE123C" stroke="#0F172A" stroke-width="1.8"/>
+<text x="1324.1" y="933.4" font-size="12" fill="#475569">k=8, FDR=3.41e-04</text>
+<line x1="680" y1="973.6" x2="1520" y2="973.6" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="978.6" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">extracellular matrix organization (GO:0030198)</text>
+<circle cx="1296.9" cy="973.6" r="19.2" fill="#BE123C" stroke="#0F172A" stroke-width="1.8"/>
+<text x="1324.1" y="977.6" font-size="12" fill="#475569">k=8, FDR=3.41e-04</text>
+<line x1="680" y1="1017.9" x2="1520" y2="1017.9" stroke="#F1F5F9" stroke-width="1"/>
+<text x="664" y="1022.9" text-anchor="end" font-size="14" font-weight="600" fill="#0F2942">vascular endothelial growth factor production (GO:0010573)</text>
+<circle cx="903.1" cy="1017.9" r="10.8" fill="#BE123C" stroke="#0F172A" stroke-width="1.8"/>
+<text x="921.9" y="1021.9" font-size="12" fill="#475569">k=5, FDR=3.41e-04</text>
+<text x="1580" y="190" font-size="16" font-weight="700" fill="#0F2942">-log10(FDR)</text>
+<rect x="1580" y="208" width="24" height="5" fill="#BE123C"/>
+<rect x="1580" y="212" width="24" height="5" fill="#B51544"/>
+<rect x="1580" y="216" width="24" height="5" fill="#AD184C"/>
+<rect x="1580" y="220" width="24" height="5" fill="#A51B53"/>
+<rect x="1580" y="224" width="24" height="5" fill="#9C1E5B"/>
+<rect x="1580" y="228" width="24" height="5" fill="#942164"/>
+<rect x="1580" y="232" width="24" height="5" fill="#8C246C"/>
+<rect x="1580" y="236" width="24" height="5" fill="#842774"/>
+<rect x="1580" y="240" width="24" height="5" fill="#7B2A7B"/>
+<rect x="1580" y="244" width="24" height="5" fill="#732D84"/>
+<rect x="1580" y="248" width="24" height="5" fill="#6B308C"/>
+<rect x="1580" y="252" width="24" height="5" fill="#633394"/>
+<rect x="1580" y="256" width="24" height="5" fill="#5A369C"/>
+<rect x="1580" y="260" width="24" height="5" fill="#5239A3"/>
+<rect x="1580" y="264" width="24" height="5" fill="#4A3DAC"/>
+<rect x="1580" y="268" width="24" height="5" fill="#4240B4"/>
+<rect x="1580" y="272" width="24" height="5" fill="#3943BC"/>
+<rect x="1580" y="276" width="24" height="5" fill="#3146C4"/>
+<rect x="1580" y="280" width="24" height="5" fill="#2949CC"/>
+<rect x="1580" y="284" width="24" height="5" fill="#214CD4"/>
+<rect x="1580" y="288" width="24" height="5" fill="#1C4FD5"/>
+<rect x="1580" y="292" width="24" height="5" fill="#1B53D1"/>
+<rect x="1580" y="296" width="24" height="5" fill="#1A56CD"/>
+<rect x="1580" y="300" width="24" height="5" fill="#1A5AC9"/>
+<rect x="1580" y="304" width="24" height="5" fill="#195EC5"/>
+<rect x="1580" y="308" width="24" height="5" fill="#1861C1"/>
+<rect x="1580" y="312" width="24" height="5" fill="#1765BD"/>
+<rect x="1580" y="316" width="24" height="5" fill="#1668B9"/>
+<rect x="1580" y="320" width="24" height="5" fill="#166CB5"/>
+<rect x="1580" y="324" width="24" height="5" fill="#1570B1"/>
+<rect x="1580" y="328" width="24" height="5" fill="#1473AC"/>
+<rect x="1580" y="332" width="24" height="5" fill="#1377A8"/>
+<rect x="1580" y="336" width="24" height="5" fill="#127AA4"/>
+<rect x="1580" y="340" width="24" height="5" fill="#117EA0"/>
+<rect x="1580" y="344" width="24" height="5" fill="#11829C"/>
+<rect x="1580" y="348" width="24" height="5" fill="#108598"/>
+<rect x="1580" y="352" width="24" height="5" fill="#0F8994"/>
+<rect x="1580" y="356" width="24" height="5" fill="#0E8C90"/>
+<rect x="1580" y="360" width="24" height="5" fill="#0D908C"/>
+<rect x="1580" y="364" width="24" height="5" fill="#0D9488"/>
+<text x="1614" y="218" font-size="13" fill="#475569">3.47 (lowest FDR)</text>
+<text x="1614" y="366" font-size="13" fill="#475569">2.57</text>
+<text x="1580" y="430" font-size="16" font-weight="700" fill="#0F2942">Gene Count (k)</text>
+<circle cx="1598" cy="468" r="8.0" fill="#475569"/>
+<text x="1626" y="473" font-size="14" fill="#0F2942">k = 4</text>
+<circle cx="1598" cy="516" r="13.6" fill="#475569"/>
+<text x="1626" y="521" font-size="14" fill="#0F2942">k = 6</text>
+<circle cx="1598" cy="564" r="22.0" fill="#475569"/>
+<text x="1626" y="569" font-size="14" fill="#0F2942">k = 9</text>
+<text x="1580" y="640" font-size="14" font-weight="700" fill="#0F2942">Threshold</text>
+<text x="1580" y="664" font-size="13" fill="#475569">Solid border: FDR &lt; 0.05</text>
+<text x="1580" y="684" font-size="13" fill="#475569">Dashed: FDR ≥ 0.05 (NS)</text>
+</svg>

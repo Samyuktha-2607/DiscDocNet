@@ -1,0 +1,10 @@
+receptor = MMP13_2OW9.pdbqt
+center_x = 52.703
+center_y = 9.864
+center_z = 10.668
+size_x = 23.250
+size_y = 22.500
+size_z = 22.500
+npts = 62 60 60
+spacing = 0.375
+reference_pocket = MMP13_2OW9_SP6.pdb

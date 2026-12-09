@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-12-02T17:29:57.668398+00:00",
+  "disease_query": "Intervertebral Disc Degeneration (UMLS C0158266)",
+  "checks": [
+    {
+      "label": "DisGeNET API v1",
+      "url": "https://api.disgenet.com/api/v1/gda/summary?disease=UMLS_C0158266",
+      "status_code": 401,
+      "content_type": "application/json;charset=ISO-8859-1",
+      "preview": "{\"status\":\"BAD_REQUEST\",\"payload\":{\"details\":\"UNAUTHORIZED\",\"message\":\"Missing or invalid API Key\",\"timestamp\":\"Wed Dec 02 17:29:52 UTC 2026\"},\"httpStatus\":400}"
+    },
+    {
+      "label": "DisGeNET Legacy API",
+      "url": "https://www.disgenet.org/api/gda/disease/C0158266?format=tsv",
+      "status_code": 200,
+      "content_type": "text/html",
+      "preview": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <link rel=\"manifest\" href=\"/manifest.json\" />\n    <link rel=\"icon\" href=\"/static/images/icons/PicDisgenet.jpg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <meta name=\"theme-color\" content"
+    }
+  ],
+  "note": "DisGeNET requires registered API key / user login; automated download was not bypassed."
+}

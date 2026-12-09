@@ -1,0 +1,83 @@
+USER    Run = 43
+USER    DPF = Curcumin_IKBKB_4KIK.dpf
+USER  
+USER    Estimated Free Energy of Binding    =   -7.71 kcal/mol  [=(1)+(2)+(3)-(4)]
+USER    Estimated Inhibition Constant, Ki   =    2.22 uM (micromolar)  [Temperature = 298.15 K]
+USER    
+USER    (1) Final Intermolecular Energy     =  -10.70 kcal/mol
+USER        vdW + Hbond + desolv Energy     =  -10.28 kcal/mol
+USER        Electrostatic Energy            =   -0.42 kcal/mol
+USER    (2) Final Total Internal Energy     =   -2.02 kcal/mol
+USER    (3) Torsional Free Energy           =   +2.98 kcal/mol
+USER    (4) Unbound System's Energy  [=(2)] =   -2.02 kcal/mol
+USER    
+USER    
+USER    NEWDPF move Curcumin_969516.pdbqt
+USER    NEWDPF about -0.004000 -0.187000 0.078000
+USER    NEWDPF tran0 -12.070407 -32.313809 -74.859683
+USER    NEWDPF quaternion0 0.292797 0.272077 -0.912277 -0.089417
+USER    NEWDPF axisangle0 0.293974 0.273171 -0.915946 -169.739850
+USER    NEWDPF quat0 0.293974 0.273171 -0.915946 -169.739850
+USER    NEWDPF dihe0 142.65 -110.15 -56.40 179.99 148.29 53.77 -159.62 -176.58 -69.48 -63.44 
+USER  keepresnum = 1 
+USER  
+REMARK SMILES COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O
+REMARK SMILES IDX 10 1 8 2 9 3 7 4 6 5 5 6 3 7 4 8 26 9 25 10 24 11 2 12 1 13
+REMARK SMILES IDX 27 14 11 16 12 17 13 18 14 19 15 20 23 21 16 22 20 23 17 24
+REMARK SMILES IDX 18 25 21 26 22 27 19 28
+REMARK H PARENT 27 15 19 29
+USER                              x       y       z     vdW  Elec       q    Type
+USER                           _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C   UNL     1     -11.395 -35.088 -75.846 -0.50 -0.02    +0.160 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  C   UNL     1     -12.321 -34.897 -77.032 -0.54 -0.04    +0.163 C 
+ATOM      3  O   UNL     1     -11.905 -34.669 -78.164 -0.44 +0.08    -0.294 OA
+BRANCH   2   4
+ATOM      4  C   UNL     1     -13.778 -35.050 -76.746 -0.54 -0.01    +0.048 C 
+ATOM      5  C   UNL     1     -14.339 -34.401 -75.717 -0.49 -0.00    +0.012 C 
+BRANCH   5   6
+ATOM      6  C   UNL     1     -15.763 -34.493 -75.345 -0.42 +0.00    -0.022 A 
+ATOM      7  C   UNL     1     -18.002 -35.179 -75.867 -0.31 -0.02    +0.161 A 
+ATOM      8  C   UNL     1     -16.655 -35.093 -76.220 -0.23 -0.01    +0.058 A 
+ATOM      9  C   UNL     1     -18.438 -34.663 -74.647 -0.40 -0.02    +0.157 A 
+ATOM     10  C   UNL     1     -17.528 -34.062 -73.778 -0.39 -0.01    +0.051 A 
+ATOM     11  C   UNL     1     -16.180 -33.976 -74.130 -0.39 -0.00    +0.012 A 
+BRANCH   7  12
+ATOM     12  O   UNL     1     -18.882 -35.769 -76.724 -0.55 +0.07    -0.493 OA
+ATOM     13  C   UNL     1     -19.921 -36.556 -76.147 -0.34 -0.12    +0.278 C 
+ENDBRANCH   7  12
+BRANCH   9  14
+ATOM     14  O   UNL     1     -19.751 -34.743 -74.292 -0.17 +0.05    -0.504 OA
+ATOM     15  H   UNL     1     -20.128 -33.847 -74.313 -0.30 -0.34    +0.293 HD
+ENDBRANCH   9  14
+ENDBRANCH   5   6
+ENDBRANCH   2   4
+ENDBRANCH   1   2
+BRANCH   1  16
+ATOM     16  C   UNL     1     -10.402 -33.967 -75.610 -0.52 -0.01    +0.163 C 
+ATOM     17  O   UNL     1      -9.272 -33.972 -76.094 -0.73 -0.03    -0.294 OA
+BRANCH  16  18
+ATOM     18  C   UNL     1     -10.897 -32.824 -74.787 -0.48 -0.01    +0.048 C 
+ATOM     19  C   UNL     1     -12.129 -32.851 -74.260 -0.44 -0.00    +0.012 C 
+BRANCH  19  20
+ATOM     20  C   UNL     1     -12.715 -31.773 -73.444 -0.34 +0.01    -0.022 A 
+ATOM     21  C   UNL     1     -13.587 -32.096 -72.418 -0.35 -0.01    +0.058 A 
+ATOM     22  C   UNL     1     -12.382 -30.457 -73.721 -0.35 -0.01    +0.012 A 
+ATOM     23  C   UNL     1     -14.142 -31.075 -71.646 -0.24 -0.04    +0.161 A 
+ATOM     24  C   UNL     1     -12.937 -29.436 -72.949 -0.35 -0.03    +0.051 A 
+ATOM     25  C   UNL     1     -13.817 -29.745 -71.912 -0.25 -0.07    +0.157 A 
+BRANCH  23  26
+ATOM     26  O   UNL     1     -14.999 -31.389 -70.635 -0.08 +0.06    -0.493 OA
+ATOM     27  C   UNL     1     -16.153 -32.156 -70.977 -0.20 -0.03    +0.278 C 
+ENDBRANCH  23  26
+BRANCH  25  28
+ATOM     28  O   UNL     1     -14.350 -28.739 -71.164 -0.08 +0.21    -0.504 OA
+ATOM     29  H   UNL     1     -14.936 -29.122 -70.489 +0.15 -0.06    +0.293 HD
+ENDBRANCH  25  28
+ENDBRANCH  19  20
+ENDBRANCH  16  18
+ENDBRANCH   1  16
+TORSDOF 10
+TER

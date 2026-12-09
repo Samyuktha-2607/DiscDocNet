@@ -1,0 +1,10 @@
+receptor = ADAMTS5_6YJM.pdbqt
+center_x = 18.264
+center_y = -6.409
+center_z = 0.112
+size_x = 22.500
+size_y = 22.500
+size_z = 25.500
+npts = 60 60 68
+spacing = 0.375
+reference_pocket = ADAMTS5_6YJM_OU5.pdb

@@ -1,0 +1,17 @@
+npts 60 60 60
+gridfld SIRT1_4I5I.maps.fld
+spacing 0.375
+receptor_types A C HD N NA OA P S SA Zn
+ligand_types A C Cl HD N OA
+receptor SIRT1_4I5I.pdbqt
+gridcenter 42.965 -21.414 18.533
+smooth 0.5
+map SIRT1_4I5I.A.map
+map SIRT1_4I5I.C.map
+map SIRT1_4I5I.Cl.map
+map SIRT1_4I5I.HD.map
+map SIRT1_4I5I.N.map
+map SIRT1_4I5I.OA.map
+elecmap SIRT1_4I5I.e.map
+dsolvmap SIRT1_4I5I.d.map
+dielectric -0.1465

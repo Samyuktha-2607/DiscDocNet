@@ -1,0 +1,10 @@
+receptor = SIRT1_4I5I.pdbqt
+center_x = 42.965
+center_y = -21.414
+center_z = 18.533
+size_x = 22.500
+size_y = 22.500
+size_z = 22.500
+npts = 60 60 60
+spacing = 0.375
+reference_pocket = SIRT1_4I5I_4I5.pdb

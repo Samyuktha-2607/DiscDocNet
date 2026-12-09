@@ -1,0 +1,16 @@
+npts 60 60 60
+gridfld IKBKB_4KIK.maps.fld
+spacing 0.375
+receptor_types A C HD N NA OA P S SA
+ligand_types A C HD N OA
+receptor IKBKB_4KIK.pdbqt
+gridcenter -13.758 -32.094 -73.614
+smooth 0.5
+map IKBKB_4KIK.A.map
+map IKBKB_4KIK.C.map
+map IKBKB_4KIK.HD.map
+map IKBKB_4KIK.N.map
+map IKBKB_4KIK.OA.map
+elecmap IKBKB_4KIK.e.map
+dsolvmap IKBKB_4KIK.d.map
+dielectric -0.1465
